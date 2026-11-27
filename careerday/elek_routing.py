@@ -66,7 +66,10 @@ class Rooster:
                         k, s = 4.0, "gang"
                 for (_n, zx0, zy0, zx1, zy1, laag) in zones:
                     if in_rect(x, y, (zx0, zy0, zx1, zy1)):
-                        k, s = (6.0, "loading") if "LOADING" in _n else (2.0, "zone")
+                        if "FASTLANE" in _n:
+                            k, s = 8.0, "gang"        # looppad: liever niet, en anders kabelbrug
+                        else:
+                            k, s = (6.0, "loading") if "LOADING" in _n else (2.0, "zone")
                 for st in stands:
                     if in_rect(x, y, (st["x0"], st["y0"], st["x1"], st["y1"])):
                         k, s = 1.2, "stand"

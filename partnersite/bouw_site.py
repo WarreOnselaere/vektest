@@ -59,10 +59,13 @@ def verrijk(stands, indeling):
         x0, x1, y0, y1 = s["x0"], s["x1"], s["y0"], s["y1"]
         ty0, ty1 = TENTEN[s["tent"]]
         zijden = {"links": True, "rechts": True, "onder": True, "boven": True}
-        tegen_wand = y0 - ty0 < 0.8 or ty1 - y1 < 0.8
-        if y0 - ty0 < 0.8:
+        # rug tegen de wand: buitenwand op 0,30 m, of rij langs de tussengang met de fastlane erachter (1,40 m)
+        m_onder = 1.6 if s["tent"] == "1" else 0.8
+        m_boven = 1.6 if s["tent"] == "2" else 0.8
+        tegen_wand = y0 - ty0 < m_onder or ty1 - y1 < m_boven
+        if y0 - ty0 < m_onder:
             zijden["onder"] = False
-        if ty1 - y1 < 0.8:
+        if ty1 - y1 < m_boven:
             zijden["boven"] = False
         for o in stands:
             if o is s:
@@ -93,13 +96,14 @@ def main():
                 s["open"], s["route"], s["aan_loper"]] for s in stands]
     tpl = (HIER / "site_template.html").read_text()
     html = (tpl.replace("/*__STANDEN__*/[]", json.dumps(compact, separators=(",", ":")))
-               .replace("/*__INDELING__*/{}", json.dumps(indeling, separators=(",", ":"))))
+               .replace("/*__INDELING__*/{}", json.dumps(indeling, separators=(",", ":")))
+               .replace("__AANTAL__", str(len(stands))))
     kop = ('<!doctype html>\n<html lang="nl">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n')
     (HIER / "index.html").write_text(kop + html + "\n</html>\n")
     (HIER / "artifact_preview.html").write_text(html)
     print("index.html geschreven:", len(stands), "standen", dict(Counter(s["soort"] for s in stands)),
-          "| aan de loper:", sum(s["aan_loper"] for s in stands))
+          )
 
 
 if __name__ == "__main__":

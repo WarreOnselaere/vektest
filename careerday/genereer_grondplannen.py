@@ -4,7 +4,7 @@ Career Day 26-27 – grondplannen voor AutoCAD (DXF)
 
 Eén script maakt alle plannen, netjes op lagen, met 5 layouts (A1, schaal 1:150):
 
-  01 Algemeen grondplan   – stands, zones, recruiter zone, doorgangen, hoofdmaten
+  01 Algemeen grondplan   – stands, zones, fastlanes, koffiecorners, doorgangen, hoofdmaten
   02 Elektriciteitsplan   – hoofdborden, paddenstoelen, kattekoppen, kabels per lengte
   03 Noodplan             – uitgangen, vluchtrichting (langs de gangen), blussers, EHBO
   04 Groene loper         – stroken met nummer en snijlengte, legvolgorde
@@ -62,29 +62,27 @@ ZONES = [
     dict(code="LOG", label="LOGISTIEKE ZONE", r=(0.0, 0.0, 10.0, 20.0), laag="ALG-LOGISTIEK", loop=True),
     dict(code="BAR", label="BAR", r=(10.5, 3.9, 13.5, 15.0), laag="ALG-CATERING", loop=False),
     dict(code="LB2", label="LOADING BAY", r=(14.2, 0.0, 17.7, 20.0), laag="ALG-LOGISTIEK", loop=True),
-    dict(code="CVS", label="CV-SCREENING", r=(20.6, 16.7, 27.6, 19.7), laag="ALG-ZONES", loop=False),
-    dict(code="PB", label="PHOTOBOOTH", r=(29.7, 16.7, 35.7, 19.7), laag="ALG-ZONES", loop=False),
-    # --- voorstel recruiter zone / koffiecorners voor partners
-    dict(code="RZ1", label="RZ-1", r=(48.0, 22.3, 52.5, 25.2), laag="ALG-RECRUITER", loop=True),
-    dict(code="RZ2", label="RZ-2", r=(62.0, 22.3, 66.0, 25.2), laag="ALG-RECRUITER", loop=True),
-    dict(code="RZ3", label="RZ-3", r=(48.0, 16.8, 52.5, 19.7), laag="ALG-RECRUITER", loop=True),
-    dict(code="RZ4", label="RZ-4", r=(62.0, 16.8, 66.0, 19.7), laag="ALG-RECRUITER", loop=True),
+    dict(code="CVS", label="CV-SCREENING", r=(20.6, 15.6, 27.6, 18.6), laag="ALG-ZONES", loop=False),
+    dict(code="PB", label="PHOTOBOOTH", r=(29.7, 15.6, 35.7, 18.6), laag="ALG-ZONES", loop=False),
+    # --- partners en medewerkers (feedback 27/11)
+    dict(code="KC1", label="KOFFIECORNER", r=(58.5, 23.4, 69.4, 25.4), laag="ALG-RECRUITER", loop=True),
+    dict(code="KC2", label="KOFFIECORNER", r=(58.5, 16.6, 69.4, 18.6), laag="ALG-RECRUITER", loop=True),
     dict(code="LOUNGE", label="PARTNER LOUNGE", r=(19.0, 1.0, 30.5, 7.5), laag="ALG-RECRUITER", loop=True),
+    dict(code="FL1", label="FASTLANE", r=(20.9, 22.0, 80.0, 23.4), laag="ALG-FASTLANE", loop=True),
+    dict(code="FL2", label="FASTLANE", r=(17.7, 18.6, 80.0, 20.0), laag="ALG-FASTLANE", loop=True),
 ]
-RZ_KADER = (48.0, 16.8, 66.0, 25.2)          # omtrek recruiter zone (incl. tussengang)
 
-# Doorgangen in de tussengang (beide tentwanden open): x0, x1, omschrijving
-DOORGANGEN = [(48.0, 52.5, "RZ (partners)"), (62.0, 66.0, "RZ (partners)"),
-              (80.0, 85.0, "bezoekers + loper")]
+# Doorgangen tussen tent 1 en tent 2 (enkel aan de uiteinden): x0, x1, omschrijving
+DOORGANGEN = [(0.5, 4.5, "west"), (80.0, 85.0, "oost: bezoekers + loper")]
 
 # Groene loper: as (punten), 2,00 m breed; elke as ligt in het midden van de gang
 LOPER_B = 2.0
-LOPER = [(0, 39.5), (2.5, 39.5), (2.5, 33), (14.6, 33), (14.6, 37.3), (25, 37.3), (25, 26.35),
-         (32.3, 26.35), (32.3, 37.75), (39.5, 37.75), (39.5, 26.35), (46.5, 26.35), (46.5, 37.75),
-         (53.5, 37.75), (53.5, 27.3), (60.5, 27.3), (60.5, 37.75), (67.5, 37.75), (67.5, 26.35),
-         (74.75, 26.35), (74.75, 37.75), (82.5, 37.75), (82.5, 4.25), (74.75, 4.25), (74.75, 15.65),
-         (67.5, 15.65), (67.5, 4.25), (60.5, 4.25), (60.5, 14.7), (53.5, 14.7), (53.5, 4.25),
-         (46.5, 4.25), (46.5, 15.65), (39, 15.65), (39, 9.5), (20, 9.5)]
+LOPER = [(0, 39.5), (2.5, 39.5), (2.5, 33), (14.6, 33), (14.6, 37.3), (25, 37.3), (25, 26.9),
+         (32.3, 26.9), (32.3, 37.75), (39.5, 37.75), (39.5, 26.9), (46.5, 26.9), (46.5, 37.75),
+         (53.5, 37.75), (53.5, 27.3), (60.5, 27.3), (60.5, 37.75), (67.5, 37.75), (67.5, 26.9),
+         (74.75, 26.9), (74.75, 38.0), (82.5, 38.0), (82.5, 4.0), (74.75, 4.0), (74.75, 15.1),
+         (67.5, 15.1), (67.5, 4.25), (60.5, 4.25), (60.5, 14.7), (53.5, 14.7), (53.5, 4.25),
+         (46.5, 4.25), (46.5, 15.1), (39, 15.1), (39, 9.5), (20, 9.5)]
 
 # Uitgangen: code, wand (S = y 0, N = y 42, W = x 0, O = x 90), midden, breedte, naam
 UITGANGEN = [
@@ -110,10 +108,9 @@ KABEL_KLEUR = {5: "blauw", 10: "oranje", 15: "paars", 40: "rood"}
 EXTRA_AANSLUITINGEN = [
     ("BAR 1", (11.0, 13.0)), ("BAR 2", (11.0, 6.0)), ("LOGISTIEK", (8.0, 18.0)),
     ("VESTIAIRE", (8.0, 24.0)), ("CV-CHECK", (8.0, 36.0)), ("LANYARDS", (19.5, 34.6)),
-    ("GOODIES", (27.4, 31.2)), ("CV-SCREENING", (24.0, 17.2)), ("PHOTOBOOTH", (32.7, 17.2)),
+    ("GOODIES", (27.4, 31.2)), ("CV-SCREENING", (24.0, 16.1)), ("PHOTOBOOTH", (32.7, 16.1)),
     ("INKOM / TV", (0.4, 35.5)), ("EHBO", (1.0, 30.4)),
-    ("RZ-1 koffie", (50.25, 22.7)), ("RZ-2 koffie", (64.0, 22.7)),
-    ("RZ-3 koffie", (50.25, 19.3)), ("RZ-4 koffie", (64.0, 19.3)),
+    ("KOFFIECORNER 1", (64.0, 25.0)), ("KOFFIECORNER 2", (64.0, 17.0)),
     ("LOUNGE 1", (21.0, 1.3)), ("LOUNGE 2", (29.0, 1.3)),
     ("HEAT Z1", (39.45, -0.6)), ("HEAT Z2", (71.05, -0.6)), ("HEAT N1", (71.05, 42.6)),
     ("HEAT N2", (17.15, 42.6)),
@@ -133,11 +130,12 @@ LAGEN = {
     "BASIS-OMGEVING-TEKST":    (8,   "Continuous", 18, "Tekst omgeving en tentbenaming", True),
     "ALG-STANDS":              (5,   "Continuous", 35, "Standcontouren 2 x 3 m", True),
     "ALG-STANDS-ARCERING":     (151, "Continuous", 0,  "Vulling stands", True),
-    "ALG-STANDNUMMERS":        (7,   "Continuous", 18, "Standnummers 1-128", True),
+    "ALG-STANDNUMMERS":        (7,   "Continuous", 18, "Standnummers (1-128, 38/54/93/109 vervallen)", True),
     "ALG-ONTHAAL":             (132,  "Continuous", 35, "Inkom, vestiaire, CV-check, lanyards, goodies, EHBO", True),
     "ALG-CATERING":            (30,  "Continuous", 35, "Bar", True),
     "ALG-ZONES":               (170,  "Continuous", 25, "CV-screening, photobooth", True),
-    "ALG-RECRUITER":           (32,  "Continuous", 35, "Recruiter zone, koffiecorners RZ-1..4, partner lounge (voorstel)", True),
+    "ALG-RECRUITER":           (32,  "Continuous", 35, "Koffiecorners en partner lounge (enkel partners)", True),
+    "ALG-FASTLANE":            (1,   "DASHED",     35, "Fastlane partners en medewerkers (1,40 m, langs de tussengang)", True),
     "ALG-LOGISTIEK":           (8,   "Continuous", 25, "Logistieke zone, loading bays, heat-units", True),
     "ALG-SANITAIR":            (4,   "Continuous", 35, "Toiletten", True),
     "ALG-ZONES-TEKST":         (7,   "Continuous", 25, "Benaming en afmetingen zones", True),
@@ -454,7 +452,8 @@ def teken_basis(msp):
             add_txt(msp, f"doorgang {m(x1 - x0)} m", (x1 + 0.4, 21.0), 0.34, "BASIS-TENT-DOORGANG", align=TA.MIDDLE_LEFT)
         else:
             add_txt(msp, f"doorgang {m(x1 - x0)} m", ((x0 + x1) / 2, 21.0), 0.34, "BASIS-TENT-DOORGANG")
-    add_txt(msp, "TUSSENGANG 2,00 m", (30.0, 21.0), 0.45, "BASIS-OMGEVING-TEKST")
+    add_txt(msp, "TUSSENGANG 2,00 m  –  gesloten, enkel doorgang aan de uiteinden", (62.0, 21.0), 0.42,
+            "BASIS-OMGEVING-TEKST")
     add_txt(msp, "TENT 1   20 x 90 m   (stands 1–73)", (20.0, BT + 1.3), 0.7,
             "BASIS-OMGEVING-TEKST", align=TA.MIDDLE_LEFT)
     add_txt(msp, "TENT 2   20 x 90 m   (stands 74–128)", (1.0, -1.3), 0.7,
@@ -501,25 +500,24 @@ def teken_algemeen(msp):
         hgt = 0.5 if min(br, ho) > 2.5 else 0.38
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         maat = f"{m(br)} x {m(ho)} m"
-        if z["code"] in ("RZ1", "RZ2", "RZ3", "RZ4"):
-            add_txt(msp, z["label"], (cx - 0.45, cy + 0.5), 0.45, "ALG-ZONES-TEKST")
-            add_txt(msp, "koffiecorner", (cx - 0.45, cy - 0.1), 0.3, "ALG-ZONES-TEKST")
-            add_txt(msp, maat, (cx - 0.45, cy - 0.6), 0.27, "ALG-ZONES-TEKST")
-            ins(msp, "KOFFIE", (x1 - 0.65, cy), "ALG-RECRUITER")
+        if z["code"] in ("KC1", "KC2"):
+            add_txt(msp, "KOFFIECORNER partners", (cx - 0.6, cy + 0.3), 0.42, "ALG-ZONES-TEKST")
+            add_txt(msp, maat + "  –  aan de fastlane", (cx - 0.6, cy - 0.4), 0.28, "ALG-ZONES-TEKST")
+            ins(msp, "KOFFIE", (x1 - 0.7, cy), "ALG-RECRUITER")
+            continue
+        if z["code"] in ("FL1", "FL2"):
+            add_fill(msp, rect(x0, y0, x1, y1), z["laag"], transparency=0.85)
+            for xt in (x0 + 9.0, x0 + 38.0, x1 - 8.0):
+                add_txt(msp, "FASTLANE partners & medewerkers – 1,40 m", (xt, cy), 0.36, "ALG-ZONES-TEKST")
             continue
         if z["code"] == "INKOM":
-            add_txt(msp, "INKOM", (2.5, 41.25), 0.45, "ALG-ZONES-TEKST")
+            add_txt(msp, "INKOM", (2.5, 41.25), 0.45, "ALG-INGANGEN-TEKST")
             continue
         if z["code"] == "VEST1":
             maat = "L-vorm 9,0 x 10,0 m + 6,9 x 3,5 m"
         dx, dy = (0, 0.32) if rot == 0 else (-0.32, 0)
         add_txt(msp, z["label"], (cx + dx, cy + dy), hgt, "ALG-ZONES-TEKST", rot=rot)
         add_txt(msp, maat, (cx - dx * 1.6, cy - dy * 1.6), 0.28, "ALG-ZONES-TEKST", rot=rot)
-
-    # recruiter zone: omtrek over beide tenten + tussengang
-    x0, y0, x1, y1 = RZ_KADER
-    add_rect(msp, x0 - 0.15, y0 - 0.15, x1 + 0.15, y1 + 0.15, "ALG-RECRUITER", linetype="DASHED")
-    add_txt(msp, "RECRUITER ZONE", ((52.5 + 62.0) / 2, 21.0), 0.42, "ALG-ZONES-TEKST")
 
     for s in stands():
         add_fill(msp, rect(*srect(s)), "ALG-STANDS-ARCERING", transparency=0.6)
@@ -626,8 +624,11 @@ def materiaal():
         for stuk in k["klasse"]:
             kab[stuk] += 1
     bruggen = {(round(c[0]), round(c[1]), horiz) for k in o["kabels"] + o["voeding"] for (c, horiz, _l) in k["bruggen"]}
+    pos = dict(HVBS)
+    extra = sum(1 for van, naar in HOOFDKABELS for d0, d1, _o in DOORGANGEN
+                if min(pos[van][0], pos[naar][0]) < d0 and d1 < max(pos[van][0], pos[naar][0]))
     return dict(paddenstoelen=len(o["ps"]), kattekoppen=len(o["aans"]), stopcontacten=2 * len(o["aans"]),
-                kabels=dict(sorted(kab.items())), kabelbruggen=len(bruggen), hvb=len(HVBS))
+                kabels=dict(sorted(kab.items())), kabelbruggen=len(bruggen) + extra, hvb=len(HVBS))
 
 
 def teken_elektriciteit(msp):
@@ -645,6 +646,9 @@ def teken_elektriciteit(msp):
     for van, naar in HOOFDKABELS:
         (xa, ya), (xb, yb) = pos_hvb[van], pos_hvb[naar]
         msp.add_lwpolyline([(xa, ya), (xb, yb)], dxfattribs={"layer": "ELEK-HOOFDVOEDING", "lineweight": 70})
+        for d0, d1, _o in DOORGANGEN:
+            if min(xa, xb) < d0 and d1 < max(xa, xb):
+                ins(msp, "KABELBRUG", ((d0 + d1) / 2, ya), "ELEK-KABELBRUGGEN", rot=90, xs=1.0, ys=d1 - d0 + 0.6)
         add_txt(msp, f"hoofdkabel 125 A  {van} → {naar}  (± {abs(xb - xa) + 3:.0f} m)",
                 (14.0, ya + 0.15), 0.32, lay, align=TA.BOTTOM_CENTER)
     for k in o["voeding"] + o["kabels"]:
@@ -996,6 +1000,17 @@ def controleer():
                 meld.append(f"FOUT: loperstrook {s['nr']} kruist de tussengang buiten een doorgang")
         if x0 < -0.01 or x1 > L + 0.01 or y0 < -0.01 or y1 > BT + 0.01:
             meld.append(f"FOUT: loperstrook {s['nr']} steekt buiten de tent")
+    for z in ZONES:
+        if z["laag"] != "ALG-FASTLANE":
+            continue
+        breedte = min(z["r"][2] - z["r"][0], z["r"][3] - z["r"][1])
+        meld.append(f"fastlane {z['code']}: X {m(z['r'][0])}-{m(z['r'][2])}, vrije breedte {m(breedte)} m")
+        for x in st:
+            if overlap(z["r"], srect(x)):
+                meld.append(f"FOUT: stand {x['code']} staat in fastlane {z['code']}")
+        for s in strook:
+            if overlap(z["r"], s["r"]) and not any(d0 <= s["r"][0] and s["r"][2] <= d1 for d0, d1, _o in DOORGANGEN):
+                meld.append(f"FOUT: loperstrook {s['nr']} ligt in fastlane {z['code']}")
     tot = sum(s["lengte"] for s in strook)
     meld.append(f"loper: {len(strook)} stroken, samen {m(round(tot, 2))} m x 2,00 m = {m(round(tot * 2, 1))} m² "
                 f"(aslengte {m(round(sum(s['as_lengte'] for s in strook), 2))} m)")
@@ -1057,11 +1072,11 @@ LAYOUTS = {"ALG": "01 Algemeen grondplan", "ELEK": "02 Elektriciteitsplan", "NOO
            "LOPER": "04 Groene loper", "UITZET": "05 Uitzetplan stands"}
 TITELS = {"ALG": "ALGEMEEN GRONDPLAN", "ELEK": "ELEKTRICITEITSPLAN", "NOOD": "NOODPLAN / EVACUATIE",
           "LOPER": "GROENE LOPER – LEGPLAN", "UITZET": "UITZETPLAN STANDS"}
-INHOUD = {"ALG": "Stands, zones, recruiter zone, doorgangen",
+INHOUD = {"ALG": "Stands, zones, fastlanes, koffiecorners",
           "ELEK": "Hoofdborden, paddenstoelen, kattekoppen, kabels",
           "NOOD": "Uitgangen, vluchtrichting, blussers, EHBO",
           "LOPER": "Stroken, snijlengtes, legvolgorde",
-          "UITZET": "Hoekpunt en maten van alle 128 stands"}
+          "UITZET": f"Hoekpunt en maten van alle {len(stands())} stands"}
 
 # zichtbare lagen per plan (de rest wordt in de viewport bevroren)
 ZICHTBAAR = {
@@ -1072,10 +1087,10 @@ ZICHTBAAR = {
     "UITZET": GROEPEN["BASIS"] + GROEPEN["ALG"] + GROEPEN["UITZET"],
 }
 NIET_IN = {"ELEK": ["ALG-MAATVOERING", "ALG-ZONES-TEKST"], "NOOD": ["ALG-MAATVOERING", "ALG-INGANGEN-TEKST"],
-           "LOPER": ["ALG-MAATVOERING", "BASIS-TENT-PALEN"],
+           "LOPER": ["ALG-MAATVOERING", "BASIS-TENT-PALEN", "ALG-INGANGEN-TEKST"],
            "UITZET": ["ALG-MAATVOERING", "ALG-ZONES-TEKST", "ALG-STANDS-ARCERING", "BASIS-STRAMIEN",
                       "BASIS-STRAMIEN-TEKST", "BASIS-OMGEVING-TEKST", "ALG-SANITAIR", "BASIS-TENT-PALEN"]}
-GRIJS = ["ALG-STANDS", "ALG-STANDNUMMERS", "ALG-ONTHAAL", "ALG-CATERING", "ALG-ZONES", "ALG-ZONES-TEKST",
+GRIJS = ["ALG-FASTLANE", "ALG-STANDS", "ALG-STANDNUMMERS", "ALG-ONTHAAL", "ALG-CATERING", "ALG-ZONES", "ALG-ZONES-TEKST",
          "ALG-SANITAIR", "ALG-LOGISTIEK", "ALG-RECRUITER", "BASIS-TENT-PALEN"]
 
 
@@ -1084,13 +1099,14 @@ def legende_items(plan):
     alg = [stand,
            ("rect", "ALG-ONTHAAL", "Inkom, vestiaire, CV-check, lanyards, goodies, EHBO"),
            ("rect", "ALG-ZONES", "CV-screening, photobooth"),
-           ("rect", "ALG-RECRUITER", "Recruiter zone: koffiecorner RZ / partner lounge"),
+           ("rect", "ALG-RECRUITER", "Koffiecorner / partner lounge (enkel partners)"),
+           ("fastlane", "ALG-FASTLANE", "Fastlane partners & medewerkers (1,40 m)"),
            ("KOFFIE", "ALG-RECRUITER", "Koffie & water (enkel partners)"),
            ("rect", "ALG-CATERING", "Bar"),
            ("rect", "ALG-LOGISTIEK", "Logistiek, loading bay, heat-unit"),
            ("rect", "ALG-SANITAIR", "Toiletten"),
            ("loper", "LOPER-RAND", "Groene loper 2,00 m (zie blad 04)"),
-           ("doorgang", "BASIS-TENT-DOORGANG", "Doorgang in de tussengang"),
+           ("doorgang", "BASIS-TENT-DOORGANG", "Doorgang tent 1 - tent 2 (enkel uiteinden)"),
            ("PAAL", "BASIS-TENT-PALEN", "Staander tent (indicatief)"),
            ("line", "BASIS-STRAMIEN", "Stramienas (elke 5 m)")]
     elek = [stand, ("loper", "LOPER-RAND", "Groene loper: GEEN kabels op of over de loper"),
@@ -1137,6 +1153,9 @@ def teken_legende_item(psp, kind, laag, oms, x, y):
     elif kind == "loper":
         add_fill(psp, rect(cx - 7, y - 2, cx + 7, y + 2), "LOPER-GROENE-LOPER", transparency=0.45)
         add_rect(psp, cx - 7, y - 2, cx + 7, y + 2, laag)
+    elif kind == "fastlane":
+        add_fill(psp, rect(cx - 7, y - 1.6, cx + 7, y + 1.6), laag, transparency=0.85)
+        add_rect(psp, cx - 7, y - 1.6, cx + 7, y + 1.6, laag, ltscale=0.3)
     elif kind == "doorgang":
         add_fill(psp, rect(cx - 7, y - 2, cx + 7, y + 2), laag, transparency=0.75)
     elif kind == "line":
@@ -1181,18 +1200,18 @@ def notities(plan):
     if plan == "ALG":
         return (kop % "LEESWIJZER" +
                 "1. Twee tenten van 20 x 90 m met een tussengang van 2,00 m. Tent 1: ingang, stands 1-73. "
-                "Tent 2: stands 74-128, bar, logistiek.\\P"
+                "Tent 2: stands 74-128, bar, logistiek. Totaal " + str(len(stands())) + " stands.\\P"
                 "2. Maten in meter. X = vanaf de kopgevel aan de ingangszijde; W = vanaf de buitenwand van "
                 "de eigen tent. Exacte plaats van elke stand: blad 05 Uitzetplan.\\P"
                 "3. Stand 2 x 3 m. Wandstands op 0,30 m van de tentwand. In een eiland staan stands rug aan "
                 "rug; tussen twee stands in dezelfde kolom zit 0,30 m. Gangen tussen de eilanden: 3,00 m "
                 "(achteraan 3,40-4,00 m).\\P"
-                "4. Tussengang: 3 doorgangen (tentzeil weg, beide tenten): 5,00 m achteraan voor bezoekers en "
-                "loper, 2 doorgangen in de recruiter zone voor partners.\\P"
-                "5. VOORSTEL RECRUITER ZONE: 4 koffiecorners (RZ-1 tot RZ-4) achter de standen 36-38 en 109-111, "
-                "verbonden via de tussengang: centraal (max. ± 35 m van elke stand), buiten de bezoekersstroom. "
-                "Per corner: koffiemachine, water, 2 statafels. PARTNER LOUNGE (11,5 x 6,5 m) naast bar en logistiek "
-                "voor pauze/lunch; afschermen met lage wand of beachflags.\\P"
+                "4. Tussengang gesloten; enkel 2 doorgangen tussen de tenten, aan de uiteinden: west (4,00 m, "
+                "inkom - logistiek) en oost (5,00 m, bezoekers + loper).\\P"
+                "5. FASTLANE (1,40 m) in elke tent langs de tussengang: snelle route voor partners en medewerkers, los van "
+                "de loper. De standrij langs de tussengang staat daarom 1,40 m van de wand. In elke tent een KOFFIECORNER "
+                "(10,9 x 2,0 m) aan de fastlane; stands 38, 54, 93 en 109 vervallen. PARTNER LOUNGE (11,5 x 6,5 m) naast "
+                "bar en logistiek.\\P"
                 "6. Altijd vrij houden: gangen, uitgangen (blad 03), ventilatieroosters en vaste paaltjes op het plein. "
                 "Staanders h.o.h. 5 m indicatief: controleren met het plan van de tentverhuurder.")
     if plan == "ELEK":
@@ -1246,7 +1265,8 @@ def notities(plan):
                 "4. Teken de stand af met de maten uit de tabel (X van-tot langs de tent, W van-tot dwars). "
                 "Elke stand is 2 x 3 m.\\P\\P"
                 "5. Controle: tussen twee eilanden blijft 3,00 m gang (de loper komt in het midden). "
-                "Wandstands staan 0,30 m van de wand.\\P\\P"
+                "Wandstands aan de buitenwand staan 0,30 m van de wand; de rij langs de tussengang staat 1,40 m "
+                "van de wand (fastlane erachter).\\P\\P"
                 "6. Tent 1: W vanaf de noordwand (kerkzijde), tent 2: vanaf de zuidwand. Beide tenten "
                 "beginnen op X 0 aan de ingangszijde.")
     return ""
@@ -1457,7 +1477,7 @@ def schrijf_indeling():
     """Gedeelde indeling voor de partnersite."""
     data = dict(
         zones=[dict(code=z["code"], label=z["label"], r=z["r"], soort=z["laag"]) for z in ZONES],
-        recruiter_kader=RZ_KADER, doorgangen=DOORGANGEN, loper=LOPER, loper_breedte=LOPER_B,
+        doorgangen=DOORGANGEN, loper=LOPER, loper_breedte=LOPER_B,
         uitgangen=[dict(code=u[0], wand=u[1], midden=u[2], breedte=u[3], naam=u[4]) for u in UITGANGEN])
     (OUT / "data" / "indeling.json").write_text(json.dumps(data, indent=1))
 

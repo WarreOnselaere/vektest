@@ -1,7 +1,8 @@
 # Career Day 26–27 – grondplannen (AutoCAD)
 
 Twee tenten van **20 m × 90 m** op het Sint-Pietersplein (Gent) met een **tussengang van 2 m**.
-Indeling en 128 standposities komen van het grondplan **Career Day 25–26** (stad Gent, 17/02/2026).
+Indeling en standposities komen van het grondplan **Career Day 25–26** (stad Gent, 17/02/2026), aangepast
+voor 26–27: **fastlanes**, **koffiecorners** en doorgangen enkel aan de uiteinden → **124 stands**.
 
 ## Bestanden
 
@@ -23,11 +24,11 @@ Openen: de `.dxf` gewoon openen in AutoCAD, daarna `SAVEAS` → `.dwg`.
 
 | Blad | Voor wie | Wat staat erop |
 |---|---|---|
-| 01 Algemeen grondplan | iedereen | stands, zones met afmetingen, recruiter zone, doorgangen, hoofdmaten |
+| 01 Algemeen grondplan | iedereen | stands, zones met afmetingen, fastlanes, koffiecorners, doorgangen, hoofdmaten |
 | 02 Elektriciteitsplan | elektricien | 4 hoofdborden, paddenstoelen (+ tabel), kattekoppen, kabels in kleur per lengte, kabellengte in elke stand, kabelbruggen |
 | 03 Noodplan | veiligheid | uitgangen + breedte, vluchtpijlen langs de gangen, blussers, EHBO/AED, verzamelplaats |
 | 04 Groene loper | opbouwploeg | 35 genummerde stroken met snijlengte + snijlijst + legvolgorde |
-| 05 Uitzetplan stands | opbouwploeg | rode uitzethoek + maten in elke stand, maatlat langs de wanden, tabel met alle 128 stands |
+| 05 Uitzetplan stands | opbouwploeg | rode uitzethoek + maten in elke stand, maatlat langs de wanden, tabel met alle 124 stands |
 
 **Maten op de bouwplaats**: `X` = afstand vanaf de kopgevel aan de ingangszijde, `W` = afstand vanaf
 de buitenwand van de eigen tent (tent 1: noordwand/kerkzijde, tent 2: zuidwand).
@@ -36,9 +37,10 @@ de buitenwand van de eigen tent (tent 1: noordwand/kerkzijde, tent 2: zuidwand).
 
 - geen overlappende stands, alle stands binnen de tent, wandstands exact 0,30 m van de wand
 - groene loper: overal **min. 0,50 m** van de stands, niet in zones, door de tussengang alleen via de doorgang
-- loper: 35 stroken = **339,4 m × 2,00 m = 678,8 m²** (+ ± 5 % snijverlies)
-- geen enkele kabel op de loper of in/voor een deur; alle 149 aansluitingen met kabel ≤ 15 m
-- uitgangen niet geblokkeerd; langste loopafstand vanaf een stand tot een uitgang ± 29 m
+- loper: 35 stroken = **334,9 m × 2,00 m = 669,8 m²** (+ ± 5 % snijverlies)
+- fastlanes: 1,40 m vrij, geen stands of loper erin (enkel kruising aan de oostelijke doorgang)
+- geen enkele kabel op de loper of in/voor een deur; alle 143 aansluitingen met kabel ≤ 15 m; 4 kabelbruggen over de fastlanes
+- uitgangen niet geblokkeerd; langste loopafstand vanaf een stand tot een uitgang ± 28 m
 - blussers zo geplaatst dat elke plek binnen 15 m van een blusser ligt
 
 Wat ik heb rechtgezet tegenover de vorige versie:
@@ -51,21 +53,28 @@ Wat ik heb rechtgezet tegenover de vorige versie:
 - **Kabels**: één voedingskabel lag vóór de ingangsdeur.
 - **Vluchtpijlen**: wezen in vogelvlucht naar de uitgang, nu volgen ze de gangen.
 
-## Voorstel recruiter zone (koffiecorners voor partners)
+## Partners en medewerkers (aangepast na feedback 27/11)
 
-- **RZ-1 tot RZ-4** (4,0–4,5 × 2,9 m): achter de standen 36–38 (tent 1) en 109–111 (tent 2), op de plaats van de
-  recruiter zone van vorig jaar. Ze zijn met elkaar verbonden via 2 doorgangen in de tussengang. Ze liggen centraal
-  (max. ± 35 m van elke stand) en buiten de bezoekersstroom, met koffiemachine, water en statafels. Elke corner heeft
-  een kattekop.
-- **Partner lounge** (11,5 × 6,5 m) in tent 2 naast de bar en de logistiek, voor pauze en lunch. Bevoorrading kan
-  rechtstreeks vanuit de logistieke zone.
+- **Fastlanes** (1,40 m): in elke tent langs de wand aan de tussengang. Het is een snelle route voor partners en
+  medewerkers, los van de loper.
+  - Tent 1: van X 20,9 tot 80,0. Tent 2: van X 17,7 tot 80,0.
+  - Om plaats te maken staat de standrij langs de tussengang nu 1,40 m van de wand (was 0,30 m). Meer kan niet
+    zonder stands te schrappen: de loper moet tussen die rij en de eilanden blijven passen.
+- **Koffiecorners**: in elke tent één, van X 58,5 tot 69,4 (10,9 × 2,0 m), aan de fastlane.
+  - Stands 38, 54, 93 en 109 vervallen. De andere stands houden hun nummer.
+- **Doorgangen** tussen de tenten: enkel aan de uiteinden.
+  - West: X 0,5–4,5 (inkom ↔ logistiek).
+  - Oost: X 80–85 (bezoekers + loper).
+  - De tussengang zelf is gesloten.
+- **Partner lounge** (11,5 × 6,5 m) blijft naast de bar en de logistiek.
+- **CV-screening en photobooth** schuiven 1,1 m van de wand, zodat de fastlane in tent 2 doorloopt tot aan de loading bay.
 
 ## Lagen
 
 | Groep | Lagen |
 |---|---|
 | `BASIS-` | TENT, TENT-DOORGANG, TENT-PALEN, STRAMIEN, STRAMIEN-TEKST, OMGEVING, OMGEVING-TEKST |
-| `ALG-` | STANDS, STANDS-ARCERING, STANDNUMMERS, ONTHAAL, CATERING, ZONES, RECRUITER, LOGISTIEK, SANITAIR, ZONES-TEKST, INGANGEN-TEKST, MAATVOERING |
+| `ALG-` | STANDS, STANDS-ARCERING, STANDNUMMERS, ONTHAAL, CATERING, ZONES, RECRUITER (koffiecorners/lounge), FASTLANE, LOGISTIEK, SANITAIR, ZONES-TEKST, INGANGEN-TEKST, MAATVOERING |
 | `ELEK-` | HOOFDVOEDING, PADDENSTOELEN, KATTEKOPPEN, KABEL-05M (blauw), KABEL-10M (oranje), KABEL-15M (paars), KABEL-40M (rood), KABELLENGTE, KABELBRUGGEN, VERLICHTING, TEKST |
 | `LOPER-` | GROENE-LOPER, RAND, AS, STROKEN, TEKST |
 | `NOOD-` | UITGANGEN, VLUCHTWEGEN, NOODVERLICHTING, BLUSMIDDELEN, EHBO, VERZAMELPLAATS, HULPDIENSTEN, HOOFDSCHAKELAAR, TEKST |

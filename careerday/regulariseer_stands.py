@@ -73,7 +73,26 @@ for s in S.values():
     if s["nr"] in (6, 7, 8):                                 # zelfde lijnen als kolom 12-14
         s["y"] = r1(s["y"] - 0.1)
 
+# 5) indeling 26-27 (feedback 27/11): fastlane langs de tussengang in beide tenten,
+#    koffiecorner op de plaats van stands 38 + 54 (tent 1) en 93 + 109 (tent 2)
+VERVALLEN = [38, 54, 93, 109]
+FASTLANE = 1.4                      # vrije breedte tussen tentwand en standrij
+for n in VERVALLEN:
+    S.pop(n, None)
+for s in S.values():
+    if s["tent"] == "A":
+        if s["y"] in (22.3, 23.2):                     # rij langs de tussengang (tent 1)
+            s["y"] = 22.0 + FASTLANE
+        if s["x"] in (76.5, 78.5) and s["w"] == 2.0:   # kolom 57-59 / 70-73 schuift mee op
+            s["y"] = r1(s["y"] + 0.5)
+    else:
+        if s["w"] == 3.0 and s["y"] + s["h"] > 18.5:   # rij langs de tussengang (tent 2)
+            s["y"] = r1(20.0 - FASTLANE - s["h"])
+        if s["x"] in (76.5, 78.5) and s["w"] == 2.0:   # kolom 74-77 / 85-87 schuift mee op
+            s["y"] = r1(s["y"] - 0.5)
+
 out = sorted(S.values(), key=lambda s: s["nr"])
 (D / "stands.json").write_text(json.dumps(out, indent=1))
 d = max(max(abs(RUW[s["nr"]]["x"] - s["x"]), abs(RUW[s["nr"]]["y"] - s["y"])) for s in out)
-print(f"data/stands.json geschreven: {len(out)} stands, max. verschuiving t.o.v. plan 25-26: {d:.2f} m")
+print(f"data/stands.json geschreven: {len(out)} stands (vervallen: {VERVALLEN}), "
+      f"max. verschuiving t.o.v. plan 25-26: {d:.2f} m")
