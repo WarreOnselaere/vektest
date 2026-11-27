@@ -78,6 +78,11 @@ svg.plan { display: block; width: 100%; min-width: 760px; height: auto; user-sel
 .zlabel { font-size: 1.05px; font-weight: 600; fill: var(--ink-muted); text-anchor: middle; dominant-baseline: middle; pointer-events: none; letter-spacing: .02em; }
 .tentlabel { font-size: 1.5px; font-weight: 800; fill: var(--green-dark); letter-spacing: .12em; }
 .door { fill: var(--green); }
+.zone.rz { fill: #F4E6D3; stroke: #C89B66; stroke-width: .12; }
+.rzkader { fill: none; stroke: #C89B66; stroke-width: .12; stroke-dasharray: .5 .3; }
+.rzlbl { fill: #7A5024; font-weight: 700; }
+.rzsub { font-size: .7px; fill: #7A5024; font-weight: 500; }
+.doorg { fill: #DCEBD6; }
 .loper { fill: none; stroke: #9FD0AC; stroke-width: 2; stroke-linejoin: miter; stroke-linecap: butt; }
 .loperlbl { font-size: .8px; font-weight: 700; fill: var(--green-deep); letter-spacing: .08em; }
 .doorlbl { font-size: .95px; font-weight: 700; fill: var(--green); }
@@ -104,6 +109,7 @@ svg.plan { display: block; width: 100%; min-width: 760px; height: auto; user-sel
 .sw.taken { background: repeating-linear-gradient(45deg, #E3E7E1 0 3px, #FFF 3px 6px); border-color: var(--taken); }
 .sw.zone { background: var(--sage-soft); border-color: #A9C3A1; }
 .sw.loper { background: #B9DCC2; border-color: #7DBE8F; }
+.sw.rz { background: #F4E6D3; border-color: #C89B66; }
 
 .tip { position: fixed; z-index: 20; pointer-events: none; background: var(--green-deep); color: var(--cream); border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.4; max-width: 240px; box-shadow: 0 8px 24px rgba(22,60,42,.25); }
 .tip b { font-size: 15px; }
@@ -151,13 +157,14 @@ form { padding: 4px 20px 20px; display: grid; gap: 12px; border-top: 1.5px solid
 .ghost { border: 1.5px solid var(--green); background: var(--white); color: var(--green-dark); border-radius: 999px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
 
 /* ---------- info ---------- */
-.info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; padding-top: 28px; border-top: 1.5px solid var(--sage); }
+.info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 44px; padding-top: 28px; border-top: 1.5px solid var(--sage); }
 .info h3 { font-size: 15px; font-weight: 700; color: var(--green-dark); margin: 0 0 6px; }
 .info p { margin: 0; font-size: 14px; color: var(--ink-muted); max-width: 42ch; }
 footer { background: var(--green-deep); color: var(--sage); font-size: 13px; padding-block: 22px; }
 
 @media (max-width: 980px) {
   .work { grid-template-columns: minmax(0, 1fr); }
+  .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   aside { position: static; }
 }
 @media (max-width: 720px) {
@@ -208,6 +215,7 @@ footer { background: var(--green-deep); color: var(--sage); font-size: 13px; pad
         <div class="tools">
           <div class="filters" role="group" aria-label="Markeer standen">
             <button type="button" class="filter" data-f="alle" aria-pressed="true">Alle</button>
+            <button type="button" class="filter" data-f="vroeg" aria-pressed="false">Begin van de route</button>
             <button type="button" class="filter" data-f="Kopstand" aria-pressed="false">Kopstanden</button>
             <button type="button" class="filter" data-f="Wandstand" aria-pressed="false">Aan de wand</button>
             <button type="button" class="filter" data-f="1" aria-pressed="false">Tent 1</button>
@@ -239,6 +247,7 @@ footer { background: var(--green-deep); color: var(--sage); font-size: 13px; pad
           <span><i class="sw taken"></i>Niet beschikbaar</span>
           <span><i class="sw zone"></i>Faciliteiten</span>
           <span><i class="sw loper"></i>Groene loper (bezoekersroute)</span>
+          <span><i class="sw rz"></i>Recruiter zone: koffie voor partners</span>
         </div>
       </div>
       <p class="hint">Op een smal scherm kan je het plan horizontaal verschuiven. Indeling op basis van Career Day 25–26; kleine verschuivingen zijn mogelijk.</p>
@@ -265,8 +274,9 @@ footer { background: var(--green-deep); color: var(--sage); font-size: 13px; pad
   </div>
 
   <div class="info">
-    <div><h3>Wat zit er bij een stand?</h3><p>Een standplaats van 2 × 3 m, op 30 cm van de tentwand. Stroom voorzien we per stand; laat in de opmerkingen weten als je meer nodig hebt.</p></div>
-    <div><h3>Wat betekent kopstand?</h3><p>Een stand met minstens drie open zijden, aan het einde van een rij. Wandstanden staan tegen de tentwand, eilandstanden staan rug aan rug in het midden. De groene loper is de route die alle bezoekers volgen.</p></div>
+    <div><h3>Wat zit er bij een stand?</h3><p>Een standplaats van 2 × 3 m met een kattekop (2 stopcontacten). Meer stroom nodig? Zet het bij de opmerkingen.</p></div>
+    <div><h3>Wat betekent kopstand?</h3><p>Een stand met minstens drie open zijden, aan het einde van een rij. Wandstanden staan tegen de tentwand, eilandstanden rug aan rug in het midden. De groene loper passeert elke stand; "na ± 60 m" zegt hoe vroeg bezoekers je tegenkomen.</p></div>
+    <div><h3>Koffie voor je team</h3><p>In de recruiter zone (RZ-1 tot RZ-4, midden in beide tenten) en in de partner lounge naast de bar staan koffie en water, enkel voor partners.</p></div>
     <div><h3>Iets veranderen?</h3><p>Verstuur gewoon opnieuw met dezelfde bedrijfsnaam. We houden je laatste inzending aan.</p></div>
   </div>
 </main>
@@ -288,6 +298,8 @@ const CONFIG = {
 
 /* [nr, x, y, w, h, tent, soort, openZijden, mVanIngang] – meter, uit grondplan 25–26 */
 const STANDEN = /*__STANDEN__*/[];
+/* zones, loper, doorgangen, uitgangen – zelfde bron als de AutoCAD-plannen */
+const INDELING = /*__INDELING__*/{};
 
 /* ---------------- grondplan ---------------- */
 const NS = "http://www.w3.org/2000/svg";
@@ -306,47 +318,48 @@ function tekenBasis() {
   el("rect", { ...R(0, 20, 90, 22), class: "gang" }, g);
   el("rect", { ...R(0, 22, 90, 42), class: "tent" }, g);
   el("rect", { ...R(0, 0, 90, 20), class: "tent" }, g);
-  // tussengang met openingen
-  el("line", { x1: 10, y1: H - 21, x2: 85, y2: H - 21, stroke: "#B9CDB3", "stroke-width": .12, "stroke-dasharray": ".6 .4" }, g);
-  const zones = [
-    ["Inkom", 0, 22, 5, 42, "zone"],
-    ["Vestiaire", 5, 22, 14, 32, "zone"],
-    ["", 14, 22, 20.9, 25.5, "zone"],
-    ["CV-check", 5, 34, 11, 42, "zone hatch"],
-    ["Lanyards", 16, 34, 23, 35.2, "zone"],
-    ["Goodies", 26.6, 30.8, 28.2, 33.6, "zone"],
-    ["Recruiters Zone", 48.1, 22.3, 65.7, 25.6, "zone hatch"],
-    ["Loading bay", 86.5, 22, 90, 42, "zone ops"],
-    ["Logistiek", 0, 0, 10, 20, "zone ops"],
-    ["Bar", 10.5, 3.9, 13.5, 15, "zone"],
-    ["Loading bay", 14.2, 0, 17.7, 20, "zone ops"],
-    ["CV-screening", 20.6, 16.7, 27.6, 19.7, "zone hatch"],
-    ["Photobooth", 29.7, 16.7, 35.7, 19.7, "zone"],
-    ["Recruiters Zone", 48.1, 16.5, 65.7, 19.7, "zone hatch"],
-    ["Toilet", 78.4, 46, 86.4, 49, "zone"],
-  ];
-  for (const [t, x0, y0, x1, y1, c] of zones) {
+  // doorgangen in de tussengang
+  for (const [x0, x1] of INDELING.doorgangen) el("rect", { ...R(x0, 20, x1, 22), class: "doorg" }, g);
+  const NAMEN = { INKOM: "Inkom", VEST1: "Vestiaire", VEST2: "", CVC: "CV-check", LAN: "Lanyards", GOOD: "Goodies",
+    EHBO: "EHBO", LB1: "Loading bay", LB2: "Loading bay", LOG: "Logistiek", BAR: "Bar", CVS: "CV-screening",
+    PB: "Photobooth", RZ1: "RZ-1", RZ2: "RZ-2", RZ3: "RZ-3", RZ4: "RZ-4", LOUNGE: "Partner lounge" };
+  const KLASSE = { "ALG-LOGISTIEK": "zone ops", "ALG-ZONES": "zone hatch", "ALG-RECRUITER": "zone rz" };
+  const zones = INDELING.zones.map((z) => [NAMEN[z.code] ?? z.label, ...z.r, z.code === "CVC" ? "zone hatch" : (KLASSE[z.soort] || "zone"), z.code]);
+  zones.push(["Toilet", 78.4, 46, 86.4, 49, "zone", "WC"]);
+  const [kx0, ky0, kx1, ky1] = INDELING.recruiter_kader;
+  el("rect", { ...R(kx0 - .15, ky0 - .15, kx1 + .15, ky1 + .15), class: "rzkader" }, g);
+  for (const [t, x0, y0, x1, y1, c, code] of zones) {
     el("rect", { ...R(x0, y0, x1, y1), class: c, rx: .3 }, g);
     if (!t) continue;
     const vert = (y1 - y0) > (x1 - x0) * 1.6 && (x1 - x0) < 5;
-    const tx = el("text", { x: (x0 + x1) / 2, y: H - (y0 + y1) / 2, class: "zlabel" }, g);
-    if (vert) tx.setAttribute("transform", `rotate(-90 ${(x0 + x1) / 2} ${H - (y0 + y1) / 2})`);
+    const cx = (x0 + x1) / 2, cy = code === "INKOM" ? H - 41.2 : H - (y0 + y1) / 2;
+    const tx = el("text", { x: cx, y: code.startsWith("RZ") ? cy - .45 : cy, class: c.includes("rz") ? "zlabel rzlbl" : "zlabel" }, g);
+    if (vert) tx.setAttribute("transform", `rotate(-90 ${cx} ${cy})`);
     tx.textContent = t;
+    if (code.startsWith("RZ")) { const k = el("text", { x: cx, y: cy + .55, class: "zlabel rzsub" }, g); k.textContent = "koffie & water"; }
+    if (code === "LOUNGE") { const k = el("text", { x: cx, y: cy + 1.1, class: "zlabel rzsub" }, g); k.textContent = "koffie, lunch, rust"; }
   }
+  const rl = el("text", { x: (52.5 + 62) / 2, y: H - 21, class: "zlabel rzlbl" }, g); rl.textContent = "RECRUITER ZONE";
+
   // groene loper (2 m breed) – bezoekersroute
-  const LOPER = [[0,39.5],[2.5,39.5],[2.5,33],[15,33],[15,37.3],[25,37.3],[25,26.4],[32.3,26.4],[32.3,37.5],[39.5,37.5],[39.5,26.2],[46.5,26.2],[46.5,37.5],[53.5,37.5],[53.5,27.8],[60.5,27.8],[60.5,37.5],[67.5,37.5],[67.5,26.2],[74.75,26.2],[74.75,37.5],[82.4,37.5],[82.4,4.4],[74.75,4.4],[74.75,15],[67.5,15],[67.5,4.4],[60.5,4.4],[60.5,14.75],[53.5,14.75],[53.5,4.4],[46.5,4.4],[46.5,15.5],[39,15.5],[39,9.5],[20,9.5]];
-  el("polyline", { points: LOPER.map(([x, y]) => `${x},${H - y}`).join(" "), class: "loper", "aria-hidden": "true" }, g);
+  el("polyline", { points: INDELING.loper.map(([x, y]) => `${x},${H - y}`).join(" "), class: "loper", "aria-hidden": "true" }, g);
   const ll = el("text", { x: 8.8, y: H - 33, class: "loperlbl", "text-anchor": "middle", "dominant-baseline": "central" }, g); ll.textContent = "GROENE LOPER";
 
-  // ingang / uitgang
-  for (const [lbl, y] of [["INGANG", 39.5], ["UITGANG", 24.5]]) {
-    el("rect", { x: -0.5, y: H - y - 1.25, width: .7, height: 2.5, class: "door", rx: .15 }, g);
-    const t = el("text", { x: -1.4, y: H - y, class: "doorlbl", "text-anchor": "middle", transform: `rotate(-90 -1.4 ${H - y})` }, g);
-    t.textContent = lbl;
-  }
-  // nooduitgangen (indicatief)
-  for (const [x, y] of [[28, 42], [57.5, 42], [33, 0], [57, 0], [82.5, 0]]) {
-    el("rect", { x: x - 1, y: H - y - .3, width: 2, height: .6, class: "door", opacity: .55 }, g);
+  // uitgangen
+  for (const u of INDELING.uitgangen) {
+    const hoofd = !!u.naam, br = u.breedte;
+    if (u.wand === "W" || u.wand === "O") {
+      const x = u.wand === "W" ? -0.5 : 89.8;
+      el("rect", { x, y: H - u.midden - br / 2, width: .7, height: br, class: "door", rx: .15, opacity: hoofd ? 1 : .55 }, g);
+      if (hoofd && u.wand === "W" && u.code !== "NU7") {
+        const t = el("text", { x: -1.4, y: H - u.midden, class: "doorlbl", "text-anchor": "middle", transform: `rotate(-90 -1.4 ${H - u.midden})` }, g);
+        t.textContent = u.naam;
+      }
+    } else {
+      const y = u.wand === "S" ? -0.2 : 41.5;
+      el("rect", { x: u.midden - br / 2, y: H - y - .7, width: br, height: .7, class: "door", opacity: hoofd ? 1 : .55 }, g);
+      if (hoofd) { const t = el("text", { x: u.midden, y: H + 1.1, class: "doorlbl", "text-anchor": "middle" }, g); t.textContent = u.naam; }
+    }
   }
   const t1 = el("text", { x: 1, y: H - 43.2, class: "tentlabel" }, g); t1.textContent = "TENT 1";
   const t2 = el("text", { x: 1, y: H + 1.9, class: "tentlabel" }, g); t2.textContent = "TENT 2";
@@ -364,8 +377,8 @@ const nietBeschikbaar = new Set(CONFIG.NIET_BESCHIKBAAR);
 let filter = "alle";
 
 function info(s) {
-  const [nr, , , , , tent, soort, open, ing] = s;
-  return { nr, tent, soort, open, ing, tekst: `Tent ${tent} · ${soort} · ${open} open ${open === 1 ? "zijde" : "zijden"} · ± ${ing} m van de ingang` };
+  const [nr, , , , , tent, soort, open, ing, loper] = s;
+  return { nr, tent, soort, open, ing, loper, tekst: `Tent ${tent} · ${soort} · ${open} open ${open === 1 ? "zijde" : "zijden"} · na ± ${ing} m bezoekersroute` };
 }
 
 function tekenStanden() {
@@ -398,7 +411,7 @@ function toonTip(s, e) {
   tip.innerHTML = "";
   const b = document.createElement("b"); b.textContent = `Stand ${i.nr}`;
   const d = document.createElement("div"); d.textContent = `Tent ${i.tent} · ${i.soort}`;
-  const d2 = document.createElement("div"); d2.textContent = `${i.open} open ${i.open === 1 ? "zijde" : "zijden"} · ± ${i.ing} m van de ingang`;
+  const d2 = document.createElement("div"); d2.textContent = `${i.open} open ${i.open === 1 ? "zijde" : "zijden"} · bezoekers passeren na ± ${i.ing} m`;
   const pos = keuze.indexOf(i.nr);
   const d3 = document.createElement("div"); d3.style.opacity = .8; d3.textContent = pos >= 0 ? `Jouw keuze ${pos + 1} · klik om te verwijderen` : "Klik om te kiezen";
   tip.append(b, d, d2, d3);
@@ -434,7 +447,7 @@ function render() {
     const pos = keuze.indexOf(nr);
     const s = byNr.get(nr);
     n.classList.toggle("sel", pos >= 0);
-    const match = filter === "alle" || s[6] === filter || s[5] === filter;
+    const match = filter === "alle" || s[6] === filter || s[5] === filter || (filter === "vroeg" && s[8] <= 110);
     n.classList.toggle("dim", !match && pos < 0 && !nietBeschikbaar.has(nr));
     const rk = n.querySelector(".rank");
     rk.style.display = pos >= 0 ? "" : "none";

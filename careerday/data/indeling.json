@@ -1,0 +1,444 @@
+{
+ "zones": [
+  {
+   "code": "INKOM",
+   "label": "INKOM",
+   "r": [
+    0.0,
+    22.0,
+    5.0,
+    42.0
+   ],
+   "soort": "ALG-ONTHAAL"
+  },
+  {
+   "code": "VEST1",
+   "label": "VESTIAIRE",
+   "r": [
+    5.0,
+    22.0,
+    14.0,
+    32.0
+   ],
+   "soort": "ALG-ONTHAAL"
+  },
+  {
+   "code": "VEST2",
+   "label": "",
+   "r": [
+    14.0,
+    22.0,
+    20.9,
+    25.5
+   ],
+   "soort": "ALG-ONTHAAL"
+  },
+  {
+   "code": "CVC",
+   "label": "CV-CHECK",
+   "r": [
+    5.0,
+    34.0,
+    11.0,
+    42.0
+   ],
+   "soort": "ALG-ONTHAAL"
+  },
+  {
+   "code": "LAN",
+   "label": "LANYARDS",
+   "r": [
+    16.0,
+    34.0,
+    23.0,
+    35.2
+   ],
+   "soort": "ALG-ONTHAAL"
+  },
+  {
+   "code": "GOOD",
+   "label": "GOODIES",
+   "r": [
+    26.6,
+    30.8,
+    28.2,
+    33.6
+   ],
+   "soort": "ALG-ONTHAAL"
+  },
+  {
+   "code": "EHBO",
+   "label": "EHBO",
+   "r": [
+    0.5,
+    27.0,
+    4.5,
+    31.0
+   ],
+   "soort": "ALG-ONTHAAL"
+  },
+  {
+   "code": "LB1",
+   "label": "LOADING BAY",
+   "r": [
+    86.5,
+    22.0,
+    90.0,
+    42.0
+   ],
+   "soort": "ALG-LOGISTIEK"
+  },
+  {
+   "code": "LOG",
+   "label": "LOGISTIEKE ZONE",
+   "r": [
+    0.0,
+    0.0,
+    10.0,
+    20.0
+   ],
+   "soort": "ALG-LOGISTIEK"
+  },
+  {
+   "code": "BAR",
+   "label": "BAR",
+   "r": [
+    10.5,
+    3.9,
+    13.5,
+    15.0
+   ],
+   "soort": "ALG-CATERING"
+  },
+  {
+   "code": "LB2",
+   "label": "LOADING BAY",
+   "r": [
+    14.2,
+    0.0,
+    17.7,
+    20.0
+   ],
+   "soort": "ALG-LOGISTIEK"
+  },
+  {
+   "code": "CVS",
+   "label": "CV-SCREENING",
+   "r": [
+    20.6,
+    16.7,
+    27.6,
+    19.7
+   ],
+   "soort": "ALG-ZONES"
+  },
+  {
+   "code": "PB",
+   "label": "PHOTOBOOTH",
+   "r": [
+    29.7,
+    16.7,
+    35.7,
+    19.7
+   ],
+   "soort": "ALG-ZONES"
+  },
+  {
+   "code": "RZ1",
+   "label": "RZ-1",
+   "r": [
+    48.0,
+    22.3,
+    52.5,
+    25.2
+   ],
+   "soort": "ALG-RECRUITER"
+  },
+  {
+   "code": "RZ2",
+   "label": "RZ-2",
+   "r": [
+    62.0,
+    22.3,
+    66.0,
+    25.2
+   ],
+   "soort": "ALG-RECRUITER"
+  },
+  {
+   "code": "RZ3",
+   "label": "RZ-3",
+   "r": [
+    48.0,
+    16.8,
+    52.5,
+    19.7
+   ],
+   "soort": "ALG-RECRUITER"
+  },
+  {
+   "code": "RZ4",
+   "label": "RZ-4",
+   "r": [
+    62.0,
+    16.8,
+    66.0,
+    19.7
+   ],
+   "soort": "ALG-RECRUITER"
+  },
+  {
+   "code": "LOUNGE",
+   "label": "PARTNER LOUNGE",
+   "r": [
+    19.0,
+    1.0,
+    30.5,
+    7.5
+   ],
+   "soort": "ALG-RECRUITER"
+  }
+ ],
+ "recruiter_kader": [
+  48.0,
+  16.8,
+  66.0,
+  25.2
+ ],
+ "doorgangen": [
+  [
+   48.0,
+   52.5,
+   "RZ (partners)"
+  ],
+  [
+   62.0,
+   66.0,
+   "RZ (partners)"
+  ],
+  [
+   80.0,
+   85.0,
+   "bezoekers + loper"
+  ]
+ ],
+ "loper": [
+  [
+   0,
+   39.5
+  ],
+  [
+   2.5,
+   39.5
+  ],
+  [
+   2.5,
+   33
+  ],
+  [
+   14.6,
+   33
+  ],
+  [
+   14.6,
+   37.3
+  ],
+  [
+   25,
+   37.3
+  ],
+  [
+   25,
+   26.35
+  ],
+  [
+   32.3,
+   26.35
+  ],
+  [
+   32.3,
+   37.75
+  ],
+  [
+   39.5,
+   37.75
+  ],
+  [
+   39.5,
+   26.35
+  ],
+  [
+   46.5,
+   26.35
+  ],
+  [
+   46.5,
+   37.75
+  ],
+  [
+   53.5,
+   37.75
+  ],
+  [
+   53.5,
+   27.3
+  ],
+  [
+   60.5,
+   27.3
+  ],
+  [
+   60.5,
+   37.75
+  ],
+  [
+   67.5,
+   37.75
+  ],
+  [
+   67.5,
+   26.35
+  ],
+  [
+   74.75,
+   26.35
+  ],
+  [
+   74.75,
+   37.75
+  ],
+  [
+   82.5,
+   37.75
+  ],
+  [
+   82.5,
+   4.25
+  ],
+  [
+   74.75,
+   4.25
+  ],
+  [
+   74.75,
+   15.65
+  ],
+  [
+   67.5,
+   15.65
+  ],
+  [
+   67.5,
+   4.25
+  ],
+  [
+   60.5,
+   4.25
+  ],
+  [
+   60.5,
+   14.7
+  ],
+  [
+   53.5,
+   14.7
+  ],
+  [
+   53.5,
+   4.25
+  ],
+  [
+   46.5,
+   4.25
+  ],
+  [
+   46.5,
+   15.65
+  ],
+  [
+   39,
+   15.65
+  ],
+  [
+   39,
+   9.5
+  ],
+  [
+   20,
+   9.5
+  ]
+ ],
+ "loper_breedte": 2.0,
+ "uitgangen": [
+  {
+   "code": "IN",
+   "wand": "W",
+   "midden": 39.5,
+   "breedte": 3.0,
+   "naam": "INGANG"
+  },
+  {
+   "code": "UIT",
+   "wand": "W",
+   "midden": 24.5,
+   "breedte": 3.0,
+   "naam": "UITGANG"
+  },
+  {
+   "code": "UIT2",
+   "wand": "S",
+   "midden": 33.0,
+   "breedte": 3.0,
+   "naam": "UITGANG 2"
+  },
+  {
+   "code": "NU1",
+   "wand": "N",
+   "midden": 28.0,
+   "breedte": 2.4,
+   "naam": ""
+  },
+  {
+   "code": "NU2",
+   "wand": "N",
+   "midden": 57.5,
+   "breedte": 2.4,
+   "naam": ""
+  },
+  {
+   "code": "NU3",
+   "wand": "S",
+   "midden": 57.0,
+   "breedte": 2.4,
+   "naam": ""
+  },
+  {
+   "code": "NU4",
+   "wand": "S",
+   "midden": 82.5,
+   "breedte": 2.4,
+   "naam": ""
+  },
+  {
+   "code": "NU5",
+   "wand": "O",
+   "midden": 32.0,
+   "breedte": 2.4,
+   "naam": ""
+  },
+  {
+   "code": "NU6",
+   "wand": "O",
+   "midden": 10.0,
+   "breedte": 2.4,
+   "naam": ""
+  },
+  {
+   "code": "NU7",
+   "wand": "W",
+   "midden": 10.0,
+   "breedte": 2.4,
+   "naam": ""
+  }
+ ]
+}

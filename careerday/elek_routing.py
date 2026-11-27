@@ -49,9 +49,12 @@ def in_rect(x, y, r, m=0.0):
 
 
 class Rooster:
-    def __init__(self, stands, zones, tenten, tussengang, loper_pts, loper_b):
+    def __init__(self, stands, zones, tenten, tussengang, loper_pts, loper_b, doorgangen=(),
+                 loper_vakken=None, verboden=()):
+        """doorgangen: rechthoeken in de tussengang waar mensen lopen (openingen tussen de
+        tenten) -> daar geldt de kost van een looppad, met kabelbrug."""
         self.kost = [[4.0] * NY for _ in range(NX)]
-        lop = loper_rects(loper_pts, loper_b)
+        lop = list(loper_vakken) if loper_vakken else loper_rects(loper_pts, loper_b)
         self.soort = [["gang"] * NY for _ in range(NX)]
         for i in range(NX):
             for j in range(NY):
@@ -59,6 +62,8 @@ class Rooster:
                 k, s = 4.0, "gang"
                 if not any(in_rect(x, y, t) for t in tenten):
                     k, s = (1.0, "tussengang") if in_rect(x, y, tussengang) else (2.5, "buiten")
+                    if any(in_rect(x, y, d) for d in doorgangen):
+                        k, s = 4.0, "gang"
                 for (_n, zx0, zy0, zx1, zy1, laag) in zones:
                     if in_rect(x, y, (zx0, zy0, zx1, zy1)):
                         k, s = (6.0, "loading") if "LOADING" in _n else (2.0, "zone")
@@ -67,6 +72,8 @@ class Rooster:
                         k, s = 1.2, "stand"
                 if any(in_rect(x, y, r, 0.25) for r in lop):
                     k, s = math.inf, "loper"
+                elif any(in_rect(x, y, r) for r in verboden):
+                    k, s = math.inf, "deur"
                 self.kost[i][j] = k
                 self.soort[i][j] = s
 
@@ -268,6 +275,14 @@ def ontwerp(rooster, aansluitingen, hvbs, _n=None):
             continue
         toegewezen[ai] = pi
         last[pi] += 1
+    # lege paddenstoelen schrappen en logisch nummeren: tent 1, tussengang, tent 2, telkens van de ingang weg
+    houden = [pi for pi in range(len(ps)) if last[pi] > 0]
+    houden.sort(key=lambda pi: (0 if ps[pi][1] > 22 else (1 if ps[pi][1] > 20 else 2), ps[pi][0]))
+    nieuw = {oud: k for k, oud in enumerate(houden)}
+    ps = [ps[i] for i in houden]
+    boom = [boom[i] for i in houden]
+    last = [last[i] for i in houden]
+    toegewezen = {ai: nieuw[pi] for ai, pi in toegewezen.items()}
     kabels = []
     for ai, a in enumerate(aansluitingen):
         pi = toegewezen[ai]

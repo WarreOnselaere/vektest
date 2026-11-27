@@ -78,6 +78,11 @@ svg.plan { display: block; width: 100%; min-width: 760px; height: auto; user-sel
 .zlabel { font-size: 1.05px; font-weight: 600; fill: var(--ink-muted); text-anchor: middle; dominant-baseline: middle; pointer-events: none; letter-spacing: .02em; }
 .tentlabel { font-size: 1.5px; font-weight: 800; fill: var(--green-dark); letter-spacing: .12em; }
 .door { fill: var(--green); }
+.zone.rz { fill: #F4E6D3; stroke: #C89B66; stroke-width: .12; }
+.rzkader { fill: none; stroke: #C89B66; stroke-width: .12; stroke-dasharray: .5 .3; }
+.rzlbl { fill: #7A5024; font-weight: 700; }
+.rzsub { font-size: .7px; fill: #7A5024; font-weight: 500; }
+.doorg { fill: #DCEBD6; }
 .loper { fill: none; stroke: #9FD0AC; stroke-width: 2; stroke-linejoin: miter; stroke-linecap: butt; }
 .loperlbl { font-size: .8px; font-weight: 700; fill: var(--green-deep); letter-spacing: .08em; }
 .doorlbl { font-size: .95px; font-weight: 700; fill: var(--green); }
@@ -104,6 +109,7 @@ svg.plan { display: block; width: 100%; min-width: 760px; height: auto; user-sel
 .sw.taken { background: repeating-linear-gradient(45deg, #E3E7E1 0 3px, #FFF 3px 6px); border-color: var(--taken); }
 .sw.zone { background: var(--sage-soft); border-color: #A9C3A1; }
 .sw.loper { background: #B9DCC2; border-color: #7DBE8F; }
+.sw.rz { background: #F4E6D3; border-color: #C89B66; }
 
 .tip { position: fixed; z-index: 20; pointer-events: none; background: var(--green-deep); color: var(--cream); border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.4; max-width: 240px; box-shadow: 0 8px 24px rgba(22,60,42,.25); }
 .tip b { font-size: 15px; }
@@ -151,13 +157,14 @@ form { padding: 4px 20px 20px; display: grid; gap: 12px; border-top: 1.5px solid
 .ghost { border: 1.5px solid var(--green); background: var(--white); color: var(--green-dark); border-radius: 999px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
 
 /* ---------- info ---------- */
-.info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; padding-top: 28px; border-top: 1.5px solid var(--sage); }
+.info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 44px; padding-top: 28px; border-top: 1.5px solid var(--sage); }
 .info h3 { font-size: 15px; font-weight: 700; color: var(--green-dark); margin: 0 0 6px; }
 .info p { margin: 0; font-size: 14px; color: var(--ink-muted); max-width: 42ch; }
 footer { background: var(--green-deep); color: var(--sage); font-size: 13px; padding-block: 22px; }
 
 @media (max-width: 980px) {
   .work { grid-template-columns: minmax(0, 1fr); }
+  .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   aside { position: static; }
 }
 @media (max-width: 720px) {
@@ -208,6 +215,7 @@ footer { background: var(--green-deep); color: var(--sage); font-size: 13px; pad
         <div class="tools">
           <div class="filters" role="group" aria-label="Markeer standen">
             <button type="button" class="filter" data-f="alle" aria-pressed="true">Alle</button>
+            <button type="button" class="filter" data-f="vroeg" aria-pressed="false">Begin van de route</button>
             <button type="button" class="filter" data-f="Kopstand" aria-pressed="false">Kopstanden</button>
             <button type="button" class="filter" data-f="Wandstand" aria-pressed="false">Aan de wand</button>
             <button type="button" class="filter" data-f="1" aria-pressed="false">Tent 1</button>
@@ -239,6 +247,7 @@ footer { background: var(--green-deep); color: var(--sage); font-size: 13px; pad
           <span><i class="sw taken"></i>Niet beschikbaar</span>
           <span><i class="sw zone"></i>Faciliteiten</span>
           <span><i class="sw loper"></i>Groene loper (bezoekersroute)</span>
+          <span><i class="sw rz"></i>Recruiter zone: koffie voor partners</span>
         </div>
       </div>
       <p class="hint">Op een smal scherm kan je het plan horizontaal verschuiven. Indeling op basis van Career Day 25–26; kleine verschuivingen zijn mogelijk.</p>
@@ -265,8 +274,9 @@ footer { background: var(--green-deep); color: var(--sage); font-size: 13px; pad
   </div>
 
   <div class="info">
-    <div><h3>Wat zit er bij een stand?</h3><p>Een standplaats van 2 × 3 m, op 30 cm van de tentwand. Stroom voorzien we per stand; laat in de opmerkingen weten als je meer nodig hebt.</p></div>
-    <div><h3>Wat betekent kopstand?</h3><p>Een stand met minstens drie open zijden, aan het einde van een rij. Wandstanden staan tegen de tentwand, eilandstanden staan rug aan rug in het midden. De groene loper is de route die alle bezoekers volgen.</p></div>
+    <div><h3>Wat zit er bij een stand?</h3><p>Een standplaats van 2 × 3 m met een kattekop (2 stopcontacten). Meer stroom nodig? Zet het bij de opmerkingen.</p></div>
+    <div><h3>Wat betekent kopstand?</h3><p>Een stand met minstens drie open zijden, aan het einde van een rij. Wandstanden staan tegen de tentwand, eilandstanden rug aan rug in het midden. De groene loper passeert elke stand; "na ± 60 m" zegt hoe vroeg bezoekers je tegenkomen.</p></div>
+    <div><h3>Koffie voor je team</h3><p>In de recruiter zone (RZ-1 tot RZ-4, midden in beide tenten) en in de partner lounge naast de bar staan koffie en water, enkel voor partners.</p></div>
     <div><h3>Iets veranderen?</h3><p>Verstuur gewoon opnieuw met dezelfde bedrijfsnaam. We houden je laatste inzending aan.</p></div>
   </div>
 </main>
@@ -287,7 +297,9 @@ const CONFIG = {
 };
 
 /* [nr, x, y, w, h, tent, soort, openZijden, mVanIngang] – meter, uit grondplan 25–26 */
-const STANDEN = [[1,27.35,22.26,3.0,2.0,"1","Wandstand",2,35],[2,30.57,22.37,3.0,2.0,"1","Wandstand",2,35],[3,33.98,26.21,2.0,3.0,"1","Eilandstand",2,35],[4,33.98,29.5,2.0,3.0,"1","Eilandstand",1,35],[5,33.98,32.8,2.0,3.0,"1","Eilandstand",2,35],[6,28.6,28.49,2.0,3.0,"1","Kopstand",3,30],[7,28.6,31.78,2.0,3.0,"1","Eilandstand",2,30],[8,28.6,35.09,2.0,3.0,"1","Kopstand",3,30],[9,31.33,39.73,3.0,2.0,"1","Wandstand",3,35],[10,34.7,39.73,3.0,2.0,"1","Wandstand",2,35],[11,37.7,39.71,3.0,2.0,"1","Wandstand",2,40],[12,41.0,35.0,2.0,3.0,"1","Eilandstand",2,40],[13,41.0,31.7,2.0,3.0,"1","Eilandstand",1,45],[14,41.0,28.41,2.0,3.0,"1","Eilandstand",2,45],[15,35.97,32.8,2.0,3.0,"1","Eilandstand",2,35],[16,35.97,29.5,2.0,3.0,"1","Eilandstand",1,40],[17,35.97,26.21,2.0,3.0,"1","Eilandstand",2,40],[18,38.47,22.31,3.0,2.0,"1","Wandstand",2,45],[19,41.47,22.31,3.0,2.0,"1","Wandstand",1,45],[20,44.47,22.29,3.0,2.0,"1","Wandstand",2,50],[21,47.97,26.21,2.0,3.0,"1","Eilandstand",2,50],[22,47.97,29.5,2.0,3.0,"1","Eilandstand",1,50],[23,47.97,32.8,2.0,3.0,"1","Eilandstand",2,50],[24,42.99,28.41,2.0,3.0,"1","Eilandstand",2,45],[25,42.99,31.7,2.0,3.0,"1","Eilandstand",1,45],[26,42.99,35.0,2.0,3.0,"1","Eilandstand",2,45],[27,45.47,39.73,3.0,2.0,"1","Wandstand",2,45],[28,48.57,39.73,3.0,2.0,"1","Wandstand",1,50],[29,51.57,39.71,3.0,2.0,"1","Wandstand",2,55],[30,54.97,35.99,2.0,3.0,"1","Eilandstand",2,55],[31,54.97,32.7,2.0,3.0,"1","Eilandstand",1,55],[32,54.97,29.41,2.0,3.0,"1","Eilandstand",2,55],[33,49.96,32.8,2.0,3.0,"1","Eilandstand",2,50],[34,49.96,29.5,2.0,3.0,"1","Eilandstand",1,50],[35,49.96,26.21,2.0,3.0,"1","Eilandstand",2,50],[36,52.38,23.23,3.0,2.0,"1","Kopstand",3,55],[37,55.52,23.23,3.0,2.0,"1","Eilandstand",2,60],[38,58.55,23.29,3.0,2.0,"1","Kopstand",3,60],[39,61.94,26.21,2.0,3.0,"1","Eilandstand",2,65],[40,61.94,29.5,2.0,3.0,"1","Eilandstand",1,65],[41,61.94,32.8,2.0,3.0,"1","Eilandstand",2,65],[42,56.96,29.41,2.0,3.0,"1","Eilandstand",2,60],[43,56.96,32.7,2.0,3.0,"1","Eilandstand",1,60],[44,56.96,35.99,2.0,3.0,"1","Eilandstand",2,60],[45,59.46,39.73,3.0,2.0,"1","Wandstand",2,60],[46,62.56,39.73,3.0,2.0,"1","Wandstand",1,65],[47,65.56,39.71,3.0,2.0,"1","Wandstand",2,65],[48,68.96,35.0,2.0,3.0,"1","Eilandstand",2,70],[49,68.96,31.7,2.0,3.0,"1","Eilandstand",1,70],[50,68.96,28.41,2.0,3.0,"1","Eilandstand",2,70],[51,63.95,32.8,2.0,3.0,"1","Eilandstand",2,65],[52,63.95,29.5,2.0,3.0,"1","Eilandstand",1,65],[53,63.95,26.21,2.0,3.0,"1","Eilandstand",2,65],[54,66.37,22.26,3.0,2.0,"1","Wandstand",2,70],[55,69.47,22.26,3.0,2.0,"1","Wandstand",1,75],[56,72.47,22.29,3.0,2.0,"1","Wandstand",2,75],[57,76.46,26.21,2.0,3.0,"1","Eilandstand",2,80],[58,76.46,29.5,2.0,3.0,"1","Eilandstand",1,80],[59,76.46,32.8,2.0,3.0,"1","Eilandstand",2,80],[60,70.95,28.41,2.0,3.0,"1","Eilandstand",2,75],[61,70.95,31.7,2.0,3.0,"1","Eilandstand",1,70],[62,70.95,35.0,2.0,3.0,"1","Eilandstand",2,70],[63,73.49,39.65,3.0,2.0,"1","Wandstand",2,75],[64,76.54,39.71,3.0,2.0,"1","Wandstand",2,80],[65,84.46,36.09,2.0,3.0,"1","Kopstand",3,85],[66,84.46,32.8,2.0,3.0,"1","Eilandstand",2,85],[67,84.46,29.5,2.0,3.0,"1","Eilandstand",2,85],[68,84.46,26.21,2.0,3.0,"1","Eilandstand",2,85],[69,84.46,22.9,2.0,3.0,"1","Kopstand",3,85],[70,78.44,32.8,2.0,3.0,"1","Eilandstand",2,80],[71,78.44,29.5,2.0,3.0,"1","Eilandstand",1,80],[72,78.44,26.21,2.0,3.0,"1","Eilandstand",1,80],[73,78.44,22.9,2.0,3.0,"1","Kopstand",3,80],[74,78.44,16.09,2.0,3.0,"2","Kopstand",3,95],[75,78.44,12.78,2.0,3.0,"2","Eilandstand",1,95],[76,78.44,9.5,2.0,3.0,"2","Eilandstand",1,95],[77,78.44,6.19,2.0,3.0,"2","Eilandstand",2,95],[78,84.46,16.09,2.0,3.0,"2","Kopstand",3,100],[79,84.46,12.78,2.0,3.0,"2","Eilandstand",2,100],[80,84.46,9.5,2.0,3.0,"2","Eilandstand",2,100],[81,84.46,6.19,2.0,3.0,"2","Eilandstand",2,100],[82,84.46,2.9,2.0,3.0,"2","Kopstand",3,100],[83,76.46,0.38,3.0,2.0,"2","Wandstand",2,95],[84,73.32,0.36,3.0,2.0,"2","Wandstand",2,90],[85,76.46,6.19,2.0,3.0,"2","Eilandstand",2,95],[86,76.46,9.5,2.0,3.0,"2","Eilandstand",1,95],[87,76.46,12.78,2.0,3.0,"2","Eilandstand",2,90],[88,70.95,3.99,2.0,3.0,"2","Eilandstand",2,90],[89,70.95,7.3,2.0,3.0,"2","Eilandstand",1,90],[90,70.95,10.61,2.0,3.0,"2","Eilandstand",2,85],[91,72.51,17.68,3.0,2.0,"2","Wandstand",2,90],[92,69.51,17.7,3.0,2.0,"2","Wandstand",1,85],[93,66.37,17.7,3.0,2.0,"2","Wandstand",2,85],[94,63.95,12.78,2.0,3.0,"2","Eilandstand",2,80],[95,63.95,9.5,2.0,3.0,"2","Eilandstand",1,80],[96,63.95,6.19,2.0,3.0,"2","Eilandstand",2,80],[97,68.96,10.61,2.0,3.0,"2","Eilandstand",2,85],[98,68.96,7.3,2.0,3.0,"2","Eilandstand",1,85],[99,68.96,3.99,2.0,3.0,"2","Eilandstand",2,85],[100,65.48,0.3,3.0,2.0,"2","Wandstand",2,85],[101,62.5,0.31,3.0,2.0,"2","Wandstand",1,80],[102,59.36,0.31,3.0,2.0,"2","Wandstand",2,80],[103,56.96,2.98,2.0,3.0,"2","Eilandstand",2,75],[104,56.96,6.29,2.0,3.0,"2","Eilandstand",1,75],[105,56.96,9.6,2.0,3.0,"2","Eilandstand",2,75],[106,61.94,6.19,2.0,3.0,"2","Eilandstand",2,80],[107,61.94,9.5,2.0,3.0,"2","Eilandstand",1,80],[108,61.94,12.78,2.0,3.0,"2","Eilandstand",2,80],[109,58.63,16.72,3.0,2.0,"2","Kopstand",3,75],[110,55.63,16.77,3.0,2.0,"2","Eilandstand",2,70],[111,52.49,16.77,3.0,2.0,"2","Kopstand",3,70],[112,49.96,12.78,2.0,3.0,"2","Eilandstand",2,65],[113,49.96,9.5,2.0,3.0,"2","Eilandstand",1,65],[114,49.96,6.19,2.0,3.0,"2","Eilandstand",2,65],[115,54.97,9.6,2.0,3.0,"2","Eilandstand",2,70],[116,54.97,6.29,2.0,3.0,"2","Eilandstand",1,70],[117,54.97,2.98,2.0,3.0,"2","Eilandstand",2,75],[118,51.64,0.3,3.0,2.0,"2","Wandstand",2,70],[119,48.64,0.27,3.0,2.0,"2","Wandstand",1,70],[120,45.53,0.27,3.0,2.0,"2","Wandstand",2,65],[121,42.99,3.99,2.0,3.0,"2","Kopstand",3,60],[122,42.99,7.3,2.0,3.0,"2","Eilandstand",2,60],[123,42.99,10.61,2.0,3.0,"2","Kopstand",3,60],[124,47.97,6.19,2.0,3.0,"2","Eilandstand",2,65],[125,47.97,9.5,2.0,3.0,"2","Eilandstand",1,65],[126,47.97,12.78,2.0,3.0,"2","Eilandstand",2,65],[127,44.41,17.68,3.0,2.0,"2","Wandstand",2,60],[128,41.3,17.7,3.0,2.0,"2","Wandstand",2,60]];
+const STANDEN = [[1,27.4,22.3,3.0,2.0,"1","Wandstand",2,50,1],[2,30.7,22.3,3.0,2.0,"1","Wandstand",2,50,1],[3,34.0,26.2,2.0,3.0,"1","Eilandstand",2,55,1],[4,34.0,29.5,2.0,3.0,"1","Eilandstand",1,55,1],[5,34.0,32.8,2.0,3.0,"1","Eilandstand",2,60,1],[6,28.6,28.4,2.0,3.0,"1","Kopstand",3,55,1],[7,28.6,31.7,2.0,3.0,"1","Eilandstand",2,60,1],[8,28.6,35.0,2.0,3.0,"1","Kopstand",3,65,1],[9,31.3,39.7,3.0,2.0,"1","Wandstand",2,65,1],[10,34.6,39.7,3.0,2.0,"1","Wandstand",1,70,1],[11,37.6,39.7,3.0,2.0,"1","Wandstand",2,70,1],[12,41.0,35.0,2.0,3.0,"1","Eilandstand",2,75,1],[13,41.0,31.7,2.0,3.0,"1","Eilandstand",1,80,1],[14,41.0,28.4,2.0,3.0,"1","Eilandstand",2,80,1],[15,36.0,32.8,2.0,3.0,"1","Eilandstand",2,80,1],[16,36.0,29.5,2.0,3.0,"1","Eilandstand",1,80,1],[17,36.0,26.2,2.0,3.0,"1","Eilandstand",2,85,1],[18,38.5,22.3,3.0,2.0,"1","Wandstand",2,85,1],[19,41.5,22.3,3.0,2.0,"1","Wandstand",1,85,1],[20,44.5,22.3,3.0,2.0,"1","Wandstand",2,90,1],[21,48.0,26.2,2.0,3.0,"1","Eilandstand",2,95,1],[22,48.0,29.5,2.0,3.0,"1","Eilandstand",1,95,1],[23,48.0,32.8,2.0,3.0,"1","Eilandstand",2,95,1],[24,43.0,28.4,2.0,3.0,"1","Eilandstand",2,95,1],[25,43.0,31.7,2.0,3.0,"1","Eilandstand",1,95,1],[26,43.0,35.0,2.0,3.0,"1","Eilandstand",2,100,1],[27,45.5,39.7,3.0,2.0,"1","Wandstand",2,105,1],[28,48.5,39.7,3.0,2.0,"1","Wandstand",1,105,1],[29,51.5,39.7,3.0,2.0,"1","Wandstand",2,105,1],[30,55.0,36.0,2.0,3.0,"1","Eilandstand",2,110,1],[31,55.0,32.7,2.0,3.0,"1","Eilandstand",1,115,1],[32,55.0,29.4,2.0,3.0,"1","Eilandstand",2,120,1],[33,50.0,32.8,2.0,3.0,"1","Eilandstand",2,115,1],[34,50.0,29.5,2.0,3.0,"1","Eilandstand",1,120,1],[35,50.0,26.2,2.0,3.0,"1","Eilandstand",2,120,1],[36,52.5,23.2,3.0,2.0,"1","Kopstand",3,120,1],[37,55.5,23.2,3.0,2.0,"1","Eilandstand",2,120,1],[38,58.5,23.2,3.0,2.0,"1","Kopstand",3,125,1],[39,62.0,26.2,2.0,3.0,"1","Eilandstand",2,130,1],[40,62.0,29.5,2.0,3.0,"1","Eilandstand",1,130,1],[41,62.0,32.8,2.0,3.0,"1","Eilandstand",2,130,1],[42,57.0,29.4,2.0,3.0,"1","Eilandstand",2,130,1],[43,57.0,32.7,2.0,3.0,"1","Eilandstand",1,130,1],[44,57.0,36.0,2.0,3.0,"1","Eilandstand",2,135,1],[45,59.5,39.7,3.0,2.0,"1","Wandstand",2,140,1],[46,62.5,39.7,3.0,2.0,"1","Wandstand",1,140,1],[47,65.5,39.7,3.0,2.0,"1","Wandstand",2,140,1],[48,69.0,35.0,2.0,3.0,"1","Eilandstand",2,145,1],[49,69.0,31.7,2.0,3.0,"1","Eilandstand",1,150,1],[50,69.0,28.4,2.0,3.0,"1","Eilandstand",2,155,1],[51,64.0,32.8,2.0,3.0,"1","Eilandstand",2,150,1],[52,64.0,29.5,2.0,3.0,"1","Eilandstand",1,155,1],[53,64.0,26.2,2.0,3.0,"1","Eilandstand",2,155,1],[54,66.4,22.3,3.0,2.0,"1","Wandstand",2,155,1],[55,69.4,22.3,3.0,2.0,"1","Wandstand",1,160,1],[56,72.4,22.3,3.0,2.0,"1","Wandstand",2,160,1],[57,76.5,26.2,2.0,3.0,"1","Eilandstand",2,165,1],[58,76.5,29.5,2.0,3.0,"1","Eilandstand",1,165,1],[59,76.5,32.8,2.0,3.0,"1","Eilandstand",2,170,1],[60,71.0,28.4,2.0,3.0,"1","Eilandstand",2,165,1],[61,71.0,31.7,2.0,3.0,"1","Eilandstand",1,170,1],[62,71.0,35.0,2.0,3.0,"1","Eilandstand",2,170,1],[63,73.5,39.7,3.0,2.0,"1","Wandstand",2,175,1],[64,76.5,39.7,3.0,2.0,"1","Wandstand",2,175,1],[65,84.5,36.1,2.0,3.0,"1","Kopstand",3,185,1],[66,84.5,32.8,2.0,3.0,"1","Eilandstand",2,185,1],[67,84.5,29.5,2.0,3.0,"1","Eilandstand",2,190,1],[68,84.5,26.2,2.0,3.0,"1","Eilandstand",2,195,1],[69,84.5,22.9,2.0,3.0,"1","Kopstand",3,195,1],[70,78.5,32.8,2.0,3.0,"1","Eilandstand",2,180,1],[71,78.5,29.5,2.0,3.0,"1","Eilandstand",1,190,1],[72,78.5,26.2,2.0,3.0,"1","Eilandstand",1,195,1],[73,78.5,22.9,2.0,3.0,"1","Kopstand",3,195,1],[74,78.5,16.1,2.0,3.0,"2","Kopstand",3,205,1],[75,78.5,12.8,2.0,3.0,"2","Eilandstand",1,205,1],[76,78.5,9.5,2.0,3.0,"2","Eilandstand",1,210,1],[77,78.5,6.2,2.0,3.0,"2","Eilandstand",2,220,1],[78,84.5,16.1,2.0,3.0,"2","Kopstand",3,205,1],[79,84.5,12.8,2.0,3.0,"2","Eilandstand",2,205,1],[80,84.5,9.5,2.0,3.0,"2","Eilandstand",2,210,1],[81,84.5,6.2,2.0,3.0,"2","Eilandstand",2,215,1],[82,84.5,2.9,2.0,3.0,"2","Kopstand",3,215,1],[83,76.3,0.3,3.0,2.0,"2","Wandstand",2,220,1],[84,73.3,0.3,3.0,2.0,"2","Wandstand",2,225,1],[85,76.5,6.2,2.0,3.0,"2","Eilandstand",2,225,1],[86,76.5,9.5,2.0,3.0,"2","Eilandstand",1,230,1],[87,76.5,12.8,2.0,3.0,"2","Eilandstand",2,230,1],[88,71.0,4.0,2.0,3.0,"2","Eilandstand",2,225,1],[89,71.0,7.3,2.0,3.0,"2","Eilandstand",1,225,1],[90,71.0,10.6,2.0,3.0,"2","Eilandstand",2,230,1],[91,72.4,17.7,3.0,2.0,"2","Wandstand",2,235,1],[92,69.4,17.7,3.0,2.0,"2","Wandstand",1,240,1],[93,66.4,17.7,3.0,2.0,"2","Wandstand",2,240,1],[94,64.0,12.8,2.0,3.0,"2","Eilandstand",2,245,1],[95,64.0,9.5,2.0,3.0,"2","Eilandstand",1,250,1],[96,64.0,6.2,2.0,3.0,"2","Eilandstand",2,250,1],[97,69.0,10.6,2.0,3.0,"2","Eilandstand",2,245,1],[98,69.0,7.3,2.0,3.0,"2","Eilandstand",1,250,1],[99,69.0,4.0,2.0,3.0,"2","Eilandstand",2,250,1],[100,65.4,0.3,3.0,2.0,"2","Wandstand",2,255,1],[101,62.4,0.3,3.0,2.0,"2","Wandstand",1,260,1],[102,59.4,0.3,3.0,2.0,"2","Wandstand",2,260,1],[103,57.0,3.0,2.0,3.0,"2","Eilandstand",2,260,1],[104,57.0,6.3,2.0,3.0,"2","Eilandstand",1,265,1],[105,57.0,9.6,2.0,3.0,"2","Eilandstand",2,265,1],[106,62.0,6.2,2.0,3.0,"2","Eilandstand",2,260,1],[107,62.0,9.5,2.0,3.0,"2","Eilandstand",1,265,1],[108,62.0,12.8,2.0,3.0,"2","Eilandstand",2,270,1],[109,58.5,16.8,3.0,2.0,"2","Kopstand",3,275,1],[110,55.5,16.8,3.0,2.0,"2","Eilandstand",2,275,1],[111,52.5,16.8,3.0,2.0,"2","Kopstand",3,275,1],[112,50.0,12.8,2.0,3.0,"2","Eilandstand",2,280,1],[113,50.0,9.5,2.0,3.0,"2","Eilandstand",1,285,1],[114,50.0,6.2,2.0,3.0,"2","Eilandstand",2,285,1],[115,55.0,9.6,2.0,3.0,"2","Eilandstand",2,285,1],[116,55.0,6.3,2.0,3.0,"2","Eilandstand",1,285,1],[117,55.0,3.0,2.0,3.0,"2","Eilandstand",2,285,1],[118,51.5,0.3,3.0,2.0,"2","Wandstand",2,290,1],[119,48.5,0.3,3.0,2.0,"2","Wandstand",1,295,1],[120,45.5,0.3,3.0,2.0,"2","Wandstand",2,295,1],[121,43.0,4.0,2.0,3.0,"2","Kopstand",3,295,1],[122,43.0,7.3,2.0,3.0,"2","Eilandstand",2,300,1],[123,43.0,10.6,2.0,3.0,"2","Kopstand",3,300,1],[124,48.0,6.2,2.0,3.0,"2","Eilandstand",2,295,1],[125,48.0,9.5,2.0,3.0,"2","Eilandstand",1,300,1],[126,48.0,12.8,2.0,3.0,"2","Eilandstand",2,305,1],[127,44.3,17.7,3.0,2.0,"2","Wandstand",2,310,1],[128,41.3,17.7,3.0,2.0,"2","Wandstand",2,310,1]];
+/* zones, loper, doorgangen, uitgangen – zelfde bron als de AutoCAD-plannen */
+const INDELING = {"zones":[{"code":"INKOM","label":"INKOM","r":[0.0,22.0,5.0,42.0],"soort":"ALG-ONTHAAL"},{"code":"VEST1","label":"VESTIAIRE","r":[5.0,22.0,14.0,32.0],"soort":"ALG-ONTHAAL"},{"code":"VEST2","label":"","r":[14.0,22.0,20.9,25.5],"soort":"ALG-ONTHAAL"},{"code":"CVC","label":"CV-CHECK","r":[5.0,34.0,11.0,42.0],"soort":"ALG-ONTHAAL"},{"code":"LAN","label":"LANYARDS","r":[16.0,34.0,23.0,35.2],"soort":"ALG-ONTHAAL"},{"code":"GOOD","label":"GOODIES","r":[26.6,30.8,28.2,33.6],"soort":"ALG-ONTHAAL"},{"code":"EHBO","label":"EHBO","r":[0.5,27.0,4.5,31.0],"soort":"ALG-ONTHAAL"},{"code":"LB1","label":"LOADING BAY","r":[86.5,22.0,90.0,42.0],"soort":"ALG-LOGISTIEK"},{"code":"LOG","label":"LOGISTIEKE ZONE","r":[0.0,0.0,10.0,20.0],"soort":"ALG-LOGISTIEK"},{"code":"BAR","label":"BAR","r":[10.5,3.9,13.5,15.0],"soort":"ALG-CATERING"},{"code":"LB2","label":"LOADING BAY","r":[14.2,0.0,17.7,20.0],"soort":"ALG-LOGISTIEK"},{"code":"CVS","label":"CV-SCREENING","r":[20.6,16.7,27.6,19.7],"soort":"ALG-ZONES"},{"code":"PB","label":"PHOTOBOOTH","r":[29.7,16.7,35.7,19.7],"soort":"ALG-ZONES"},{"code":"RZ1","label":"RZ-1","r":[48.0,22.3,52.5,25.2],"soort":"ALG-RECRUITER"},{"code":"RZ2","label":"RZ-2","r":[62.0,22.3,66.0,25.2],"soort":"ALG-RECRUITER"},{"code":"RZ3","label":"RZ-3","r":[48.0,16.8,52.5,19.7],"soort":"ALG-RECRUITER"},{"code":"RZ4","label":"RZ-4","r":[62.0,16.8,66.0,19.7],"soort":"ALG-RECRUITER"},{"code":"LOUNGE","label":"PARTNER LOUNGE","r":[19.0,1.0,30.5,7.5],"soort":"ALG-RECRUITER"}],"recruiter_kader":[48.0,16.8,66.0,25.2],"doorgangen":[[48.0,52.5,"RZ (partners)"],[62.0,66.0,"RZ (partners)"],[80.0,85.0,"bezoekers + loper"]],"loper":[[0,39.5],[2.5,39.5],[2.5,33],[14.6,33],[14.6,37.3],[25,37.3],[25,26.35],[32.3,26.35],[32.3,37.75],[39.5,37.75],[39.5,26.35],[46.5,26.35],[46.5,37.75],[53.5,37.75],[53.5,27.3],[60.5,27.3],[60.5,37.75],[67.5,37.75],[67.5,26.35],[74.75,26.35],[74.75,37.75],[82.5,37.75],[82.5,4.25],[74.75,4.25],[74.75,15.65],[67.5,15.65],[67.5,4.25],[60.5,4.25],[60.5,14.7],[53.5,14.7],[53.5,4.25],[46.5,4.25],[46.5,15.65],[39,15.65],[39,9.5],[20,9.5]],"loper_breedte":2.0,"uitgangen":[{"code":"IN","wand":"W","midden":39.5,"breedte":3.0,"naam":"INGANG"},{"code":"UIT","wand":"W","midden":24.5,"breedte":3.0,"naam":"UITGANG"},{"code":"UIT2","wand":"S","midden":33.0,"breedte":3.0,"naam":"UITGANG 2"},{"code":"NU1","wand":"N","midden":28.0,"breedte":2.4,"naam":""},{"code":"NU2","wand":"N","midden":57.5,"breedte":2.4,"naam":""},{"code":"NU3","wand":"S","midden":57.0,"breedte":2.4,"naam":""},{"code":"NU4","wand":"S","midden":82.5,"breedte":2.4,"naam":""},{"code":"NU5","wand":"O","midden":32.0,"breedte":2.4,"naam":""},{"code":"NU6","wand":"O","midden":10.0,"breedte":2.4,"naam":""},{"code":"NU7","wand":"W","midden":10.0,"breedte":2.4,"naam":""}]};
 
 /* ---------------- grondplan ---------------- */
 const NS = "http://www.w3.org/2000/svg";
@@ -306,47 +318,48 @@ function tekenBasis() {
   el("rect", { ...R(0, 20, 90, 22), class: "gang" }, g);
   el("rect", { ...R(0, 22, 90, 42), class: "tent" }, g);
   el("rect", { ...R(0, 0, 90, 20), class: "tent" }, g);
-  // tussengang met openingen
-  el("line", { x1: 10, y1: H - 21, x2: 85, y2: H - 21, stroke: "#B9CDB3", "stroke-width": .12, "stroke-dasharray": ".6 .4" }, g);
-  const zones = [
-    ["Inkom", 0, 22, 5, 42, "zone"],
-    ["Vestiaire", 5, 22, 14, 32, "zone"],
-    ["", 14, 22, 20.9, 25.5, "zone"],
-    ["CV-check", 5, 34, 11, 42, "zone hatch"],
-    ["Lanyards", 16, 34, 23, 35.2, "zone"],
-    ["Goodies", 26.6, 30.8, 28.2, 33.6, "zone"],
-    ["Recruiters Zone", 48.1, 22.3, 65.7, 25.6, "zone hatch"],
-    ["Loading bay", 86.5, 22, 90, 42, "zone ops"],
-    ["Logistiek", 0, 0, 10, 20, "zone ops"],
-    ["Bar", 10.5, 3.9, 13.5, 15, "zone"],
-    ["Loading bay", 14.2, 0, 17.7, 20, "zone ops"],
-    ["CV-screening", 20.6, 16.7, 27.6, 19.7, "zone hatch"],
-    ["Photobooth", 29.7, 16.7, 35.7, 19.7, "zone"],
-    ["Recruiters Zone", 48.1, 16.5, 65.7, 19.7, "zone hatch"],
-    ["Toilet", 78.4, 46, 86.4, 49, "zone"],
-  ];
-  for (const [t, x0, y0, x1, y1, c] of zones) {
+  // doorgangen in de tussengang
+  for (const [x0, x1] of INDELING.doorgangen) el("rect", { ...R(x0, 20, x1, 22), class: "doorg" }, g);
+  const NAMEN = { INKOM: "Inkom", VEST1: "Vestiaire", VEST2: "", CVC: "CV-check", LAN: "Lanyards", GOOD: "Goodies",
+    EHBO: "EHBO", LB1: "Loading bay", LB2: "Loading bay", LOG: "Logistiek", BAR: "Bar", CVS: "CV-screening",
+    PB: "Photobooth", RZ1: "RZ-1", RZ2: "RZ-2", RZ3: "RZ-3", RZ4: "RZ-4", LOUNGE: "Partner lounge" };
+  const KLASSE = { "ALG-LOGISTIEK": "zone ops", "ALG-ZONES": "zone hatch", "ALG-RECRUITER": "zone rz" };
+  const zones = INDELING.zones.map((z) => [NAMEN[z.code] ?? z.label, ...z.r, z.code === "CVC" ? "zone hatch" : (KLASSE[z.soort] || "zone"), z.code]);
+  zones.push(["Toilet", 78.4, 46, 86.4, 49, "zone", "WC"]);
+  const [kx0, ky0, kx1, ky1] = INDELING.recruiter_kader;
+  el("rect", { ...R(kx0 - .15, ky0 - .15, kx1 + .15, ky1 + .15), class: "rzkader" }, g);
+  for (const [t, x0, y0, x1, y1, c, code] of zones) {
     el("rect", { ...R(x0, y0, x1, y1), class: c, rx: .3 }, g);
     if (!t) continue;
     const vert = (y1 - y0) > (x1 - x0) * 1.6 && (x1 - x0) < 5;
-    const tx = el("text", { x: (x0 + x1) / 2, y: H - (y0 + y1) / 2, class: "zlabel" }, g);
-    if (vert) tx.setAttribute("transform", `rotate(-90 ${(x0 + x1) / 2} ${H - (y0 + y1) / 2})`);
+    const cx = (x0 + x1) / 2, cy = code === "INKOM" ? H - 41.2 : H - (y0 + y1) / 2;
+    const tx = el("text", { x: cx, y: code.startsWith("RZ") ? cy - .45 : cy, class: c.includes("rz") ? "zlabel rzlbl" : "zlabel" }, g);
+    if (vert) tx.setAttribute("transform", `rotate(-90 ${cx} ${cy})`);
     tx.textContent = t;
+    if (code.startsWith("RZ")) { const k = el("text", { x: cx, y: cy + .55, class: "zlabel rzsub" }, g); k.textContent = "koffie & water"; }
+    if (code === "LOUNGE") { const k = el("text", { x: cx, y: cy + 1.1, class: "zlabel rzsub" }, g); k.textContent = "koffie, lunch, rust"; }
   }
+  const rl = el("text", { x: (52.5 + 62) / 2, y: H - 21, class: "zlabel rzlbl" }, g); rl.textContent = "RECRUITER ZONE";
+
   // groene loper (2 m breed) – bezoekersroute
-  const LOPER = [[0,39.5],[2.5,39.5],[2.5,33],[15,33],[15,37.3],[25,37.3],[25,26.4],[32.3,26.4],[32.3,37.5],[39.5,37.5],[39.5,26.2],[46.5,26.2],[46.5,37.5],[53.5,37.5],[53.5,27.8],[60.5,27.8],[60.5,37.5],[67.5,37.5],[67.5,26.2],[74.75,26.2],[74.75,37.5],[82.4,37.5],[82.4,4.4],[74.75,4.4],[74.75,15],[67.5,15],[67.5,4.4],[60.5,4.4],[60.5,14.75],[53.5,14.75],[53.5,4.4],[46.5,4.4],[46.5,15.5],[39,15.5],[39,9.5],[20,9.5]];
-  el("polyline", { points: LOPER.map(([x, y]) => `${x},${H - y}`).join(" "), class: "loper", "aria-hidden": "true" }, g);
+  el("polyline", { points: INDELING.loper.map(([x, y]) => `${x},${H - y}`).join(" "), class: "loper", "aria-hidden": "true" }, g);
   const ll = el("text", { x: 8.8, y: H - 33, class: "loperlbl", "text-anchor": "middle", "dominant-baseline": "central" }, g); ll.textContent = "GROENE LOPER";
 
-  // ingang / uitgang
-  for (const [lbl, y] of [["INGANG", 39.5], ["UITGANG", 24.5]]) {
-    el("rect", { x: -0.5, y: H - y - 1.25, width: .7, height: 2.5, class: "door", rx: .15 }, g);
-    const t = el("text", { x: -1.4, y: H - y, class: "doorlbl", "text-anchor": "middle", transform: `rotate(-90 -1.4 ${H - y})` }, g);
-    t.textContent = lbl;
-  }
-  // nooduitgangen (indicatief)
-  for (const [x, y] of [[28, 42], [57.5, 42], [33, 0], [57, 0], [82.5, 0]]) {
-    el("rect", { x: x - 1, y: H - y - .3, width: 2, height: .6, class: "door", opacity: .55 }, g);
+  // uitgangen
+  for (const u of INDELING.uitgangen) {
+    const hoofd = !!u.naam, br = u.breedte;
+    if (u.wand === "W" || u.wand === "O") {
+      const x = u.wand === "W" ? -0.5 : 89.8;
+      el("rect", { x, y: H - u.midden - br / 2, width: .7, height: br, class: "door", rx: .15, opacity: hoofd ? 1 : .55 }, g);
+      if (hoofd && u.wand === "W" && u.code !== "NU7") {
+        const t = el("text", { x: -1.4, y: H - u.midden, class: "doorlbl", "text-anchor": "middle", transform: `rotate(-90 -1.4 ${H - u.midden})` }, g);
+        t.textContent = u.naam;
+      }
+    } else {
+      const y = u.wand === "S" ? -0.2 : 41.5;
+      el("rect", { x: u.midden - br / 2, y: H - y - .7, width: br, height: .7, class: "door", opacity: hoofd ? 1 : .55 }, g);
+      if (hoofd) { const t = el("text", { x: u.midden, y: H + 1.1, class: "doorlbl", "text-anchor": "middle" }, g); t.textContent = u.naam; }
+    }
   }
   const t1 = el("text", { x: 1, y: H - 43.2, class: "tentlabel" }, g); t1.textContent = "TENT 1";
   const t2 = el("text", { x: 1, y: H + 1.9, class: "tentlabel" }, g); t2.textContent = "TENT 2";
@@ -364,8 +377,8 @@ const nietBeschikbaar = new Set(CONFIG.NIET_BESCHIKBAAR);
 let filter = "alle";
 
 function info(s) {
-  const [nr, , , , , tent, soort, open, ing] = s;
-  return { nr, tent, soort, open, ing, tekst: `Tent ${tent} · ${soort} · ${open} open ${open === 1 ? "zijde" : "zijden"} · ± ${ing} m van de ingang` };
+  const [nr, , , , , tent, soort, open, ing, loper] = s;
+  return { nr, tent, soort, open, ing, loper, tekst: `Tent ${tent} · ${soort} · ${open} open ${open === 1 ? "zijde" : "zijden"} · na ± ${ing} m bezoekersroute` };
 }
 
 function tekenStanden() {
@@ -398,7 +411,7 @@ function toonTip(s, e) {
   tip.innerHTML = "";
   const b = document.createElement("b"); b.textContent = `Stand ${i.nr}`;
   const d = document.createElement("div"); d.textContent = `Tent ${i.tent} · ${i.soort}`;
-  const d2 = document.createElement("div"); d2.textContent = `${i.open} open ${i.open === 1 ? "zijde" : "zijden"} · ± ${i.ing} m van de ingang`;
+  const d2 = document.createElement("div"); d2.textContent = `${i.open} open ${i.open === 1 ? "zijde" : "zijden"} · bezoekers passeren na ± ${i.ing} m`;
   const pos = keuze.indexOf(i.nr);
   const d3 = document.createElement("div"); d3.style.opacity = .8; d3.textContent = pos >= 0 ? `Jouw keuze ${pos + 1} · klik om te verwijderen` : "Klik om te kiezen";
   tip.append(b, d, d2, d3);
@@ -434,7 +447,7 @@ function render() {
     const pos = keuze.indexOf(nr);
     const s = byNr.get(nr);
     n.classList.toggle("sel", pos >= 0);
-    const match = filter === "alle" || s[6] === filter || s[5] === filter;
+    const match = filter === "alle" || s[6] === filter || s[5] === filter || (filter === "vroeg" && s[8] <= 110);
     n.classList.toggle("dim", !match && pos < 0 && !nietBeschikbaar.has(nr));
     const rk = n.querySelector(".rank");
     rk.style.display = pos >= 0 ? "" : "none";

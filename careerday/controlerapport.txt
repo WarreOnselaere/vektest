@@ -1,0 +1,8 @@
+CONTROLERAPPORT CAREER DAY 26–27 – 27/11/2026
+
+loper: kleinste afstand tot een stand = 0,5 m (stand 103)
+loper: 35 stroken, samen 339,4 m x 2,00 m = 678,8 m² (aslengte 339,4 m)
+elektriciteit: 149 aansluitingen, 149 met kabel <= 15 m
+evacuatie: langste loopafstand vanaf een stand tot een uitgang = 29 m (bij stand 19)
+evacuatie: 10 uitgangen, totale vrije breedte 25,8 m
+blussers: 15 aan de staanders + bar + 4 bij de hoofdborden (elke plek binnen 15 m)

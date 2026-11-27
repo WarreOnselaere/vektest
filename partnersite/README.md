@@ -7,7 +7,7 @@ grondplan en versturen. Inzendingen komen in een Google Sheet.
 |---|---|
 | `index.html` | De website (één bestand, geen server nodig) |
 | `site_template.html` | Bron; pas hier tekst en `CONFIG` aan |
-| `bouw_site.py` | Bouwt `index.html` uit de template + standposities (`../careerday/data/stands_2526.json`) |
+| `bouw_site.py` | Bouwt `index.html` uit de template + gedeelde data (`../careerday/data/stands.json`, `indeling.json`) |
 | `apps-script/Code.gs` | Ontvanger: zet elke inzending als rij in een Google Sheet |
 
 ## Live zetten (± 10 minuten)
