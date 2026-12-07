@@ -987,7 +987,7 @@ function vLeads(){
  return head+tabs+`<div class='card sec'><div class='top' style='margin-bottom:12px'><div><div style='font-size:20px;font-weight:600'>${esc(cur.e.name)}</div><div class='mut'>${esc(cur.e.code)} · ${S.Y}</div></div><span style='flex:1'></span><div class='resp'><label style='margin:0'>Representative</label>${sel}</div></div>${seg}<div style='margin-top:10px'>${list||`<div class='mut' style='padding:14px 0'>${cur.rows.length?'Nothing in this list.':'No interested companies yet. Use the selector below or the Interested button on a company page.'}</div>`}</div>${addInt}</div>`+taskCard('e',cur.e.code,'Tasks for '+cur.e.code,'',cur.e.tasks||[],team)}
 const evSum=e=>{const pk=e.packages&&e.packages.length?e.packages:null;let t;if(pk){const p=pk.map(x=>+x.price||0),a=Math.min(...p),b=Math.max(...p);t=pk.length+' packages · '+(a===b?eur(a):eur(a)+' – '+eur(b))}else t=eur(+e.price||0);return esc(t+(e.targetRev?' · target '+eur(+e.targetRev):''))};
 function vEvents(){
- return `<div class="top"><h2>Setup</h2>${yearTabs()}<button class="btn g" id="evAll">${ev().length&&ev().every((_,i)=>S.evOpen&&S.evOpen[i])?'Collapse all':'Expand all'}</button><button class="btn g" id="impFile" title="Import companies from a prepared .json file. Adds what is missing, never overwrites.">Import file</button><button class="btn g" id="impPaste" title="Paste the import text Copilot made from your mails. Adds what is missing, never overwrites.">Paste from Copilot</button><button class="btn" id="addE">+ Event</button></div>
+ return `<div class="top"><h2>Setup</h2>${yearTabs()}<button class="btn g" id="evAll">${ev().length&&ev().every((_,i)=>S.evOpen&&S.evOpen[i])?'Collapse all':'Expand all'}</button><button class="btn g" id="impFile" title="Import companies from an Excel file (.xlsx) or a prepared .json file. Adds what is missing, never overwrites.">Import file</button><button class="btn g" id="impPaste" title="Paste the import text Copilot made from your mails. Adds what is missing, never overwrites.">Paste from Copilot</button><button class="btn" id="addE">+ Event</button></div>
  <p class="mut">Events, packages and prices for ${S.Y}. Each year has its own list; a new year copies the previous one. Click an event to edit it.</p>
  <div class='g2' style='align-items:start;margin-bottom:16px'><div class='card sec' style='margin:0'><h3>Large partner badge</h3><p class='mut' style='margin:0 0 8px'>Companies with more than this revenue in ${S.Y} automatically get the ★ Large partner badge.</p><input id='largeAt' type='number' min='0' step='500' value='${largeAt()}' style='max-width:160px'></div>
  <div class='card sec' style='margin:0'><h3>Team ${S.Y}</h3><p class='mut' style='margin:0 0 8px'>Your team members for ${S.Y}. You pick them as responsible person on each company page.</p><div>${(S.years[S.Y]?.team||[]).map((m,i)=>`<span class='chip' style='font-size:13px;padding:4px 6px 4px 12px'>${esc(m)} <button class='x' data-tm='${i}' title='Remove'>✕</button></span>`).join('')||`<span class='mut'>No team members yet.</span>`}</div><input id='tmIn' placeholder='Add a team member and press Enter' style='max-width:340px;margin-top:10px' autocomplete='off'></div></div>
@@ -1647,6 +1647,7 @@ function impPlan(doc){
   if(R&&pref.has('responsible')){if((pt.resp??p.responsible)!==R){pt.resp=R;p.responsible=R;nResp++}}
   else if(!p.responsible&&!pt.resp&&R)p.responsible=R;
   else if(R&&(pt.resp??p.responsible)!==R){extra.push('Import says responsible: '+R);conf.push(c.name)}
+  if(c.sector&&!p.sector)p.sector=c.sector;if(c.website&&!p.website)p.website=c.website;
   const tg=new Set(p.tags||[]),nt=tg.size;(c.tags||[]).forEach(t=>tg.add(t));if(tg.size>nt)p.tags=[...tg];
   const have=new Set(contactsOf(p).map(x=>(x.email||'').toLowerCase()).filter(Boolean)),cl=contactsOf(p).slice(),nc=cl.length;
   (c.contacts||[]).forEach(x=>{const e=(x.email||'').toLowerCase();if(e&&!have.has(e)){have.add(e);cl.push({name:x.name||'',role:x.role||'',email:x.email,phone:x.phone||''})}});if(cl.length>nc)p.contacts=cl;
@@ -1705,8 +1706,49 @@ async function pdImport(doc){
  try{await impApply(plan);okToast((plan.nResp?`Responsible updated for ${plan.nResp} companies. `:'')+`Imported: ${plan.nNew} new, ${plan.nUpd} updated`+(plan.conf.length?`. ${plan.conf.length} companies differ from the file; see their notes.`:''))}catch(e){toast('Import failed: '+((e&&(e.code||e.message))||e))}
  render();return plan}
 window.pdImport=pdImport;
-function pickImport(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
- i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{await pdImport(JSON.parse(await f.text()))}catch(e){toast('Could not read this file: '+(e.message||e))}};i.click()}
+function pickImport(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json,.xlsx,.xls,.csv';
+ i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{
+  if(/\.(xlsx|xls|csv)$/i.test(f.name)){if(typeof XLSX==='undefined'){toast('Excel library could not be loaded');return}
+   const doc=xlImport(XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true}));if(!doc.companies.length){toast('No companies found. The file needs a column "Company" (or "Bedrijf").');return}
+   await pdImport(doc)}
+  else await pdImport(JSON.parse(await f.text()))}catch(e){toast('Could not read this file: '+(e.message||e))}};i.click()}
+/* Excel import: turns a workbook into a pd-import-1 file, so it goes through the same safe merge as the .json import
+   (adds what is missing, never overwrites). Reads the sheets the Excel export writes (Partners, Events, Contacts) and
+   also simple team lists: one row per company, Dutch or English column names, optional columns named after event codes. */
+const XLCOL={name:['company','bedrijf','bedrijfsnaam','naam bedrijf','organisatie','organization','firma','partner'],
+ sector:['sector','industry','industrie'],website:['website','site','url','web'],tags:['tags','tag','labels'],
+ responsible:['responsible','verantwoordelijke','owner','eigenaar','contact vek'],
+ contact:['contact','contactpersoon','contact person','naam contactpersoon','name','naam'],role:['role','functie','rol'],
+ email:['email','e-mail','mail','emailadres','e-mailadres','email address'],phone:['phone','telefoon','tel','gsm','telefoonnummer','mobile'],
+ notes:['notes','note','notities','notitie','opmerkingen','opmerking','comments','info'],
+ event:['event','evenement'],pkg:['package','pakket','formule'],net:['net','netto','price','prijs','bedrag'],inv:['invoice','factuur','facturatie']};
+function xlImport(wb){
+ const nk=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[:*]/g,'').replace(/\s+/g,' ').trim();
+ const cell=v=>v instanceof Date?v.toISOString().slice(0,10):String(v??'').trim();
+ const codes=Object.fromEntries(ev().map(e=>[nk(e.code),e.code]));
+ const sheets=wb.SheetNames.map(n=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:false,dateNF:'yyyy-mm-dd'});
+  // header row: the first of the first 10 rows that names a company column
+  const h=rows.slice(0,10).findIndex(r=>r.some(c=>XLCOL.name.includes(nk(c))));
+  if(h<0||/progress|meeting|document|task|brand|financ/i.test(n))return null;const head=rows[h].map(nk),col={};
+  Object.entries(XLCOL).forEach(([k,al])=>{const i=head.findIndex(x=>al.includes(x));if(i>=0)col[k]=i});
+  const evc=head.map((x,i)=>codes[x]?[codes[x],i]:null).filter(Boolean);
+  return{n:nk(n),col,evc,rows:rows.slice(h+1).filter(r=>r.some(c=>cell(c)!==''))}}).filter(Boolean);
+ const by={},order=[],get=name=>{const k=impNorm(name);if(!k)return null;if(!by[k]){by[k]={name:String(name).trim(),tags:[],contacts:[],ev:{}};order.push(k)}return by[k]};
+ const v=(sh,r,k)=>sh.col[k]!=null?cell(r[sh.col[k]]):'';
+ const inv=s=>{s=nk(s);return /paid|betaald/.test(s)?'paid':/invoiced|gefactureerd|verstuurd/.test(s)?'invoiced':''};
+ const num=s=>{s=String(s).replace(/[€\s]/g,'');if(!s)return null;s=/,\d{1,2}$/.test(s)?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');const x=parseFloat(s);return isNaN(x)?null:x};
+ for(const sh of sheets){
+  const isEv=sh.col.event!=null&&sh.col.pkg!=null,isCt=!isEv&&/contact/.test(sh.n);
+  for(const r of sh.rows){const c=get(v(sh,r,'name'));if(!c)continue;
+   if(isEv){const code=codes[nk(v(sh,r,'event'))];if(!code)continue;const d={pkg:v(sh,r,'pkg')},n=num(v(sh,r,'net')),i=inv(v(sh,r,'inv')),nt=v(sh,r,'notes');
+    if(n!=null)d.price=n;if(i)d.inv=i;if(nt)d.note=nt;c.ev[code]=d;continue}
+   if(!isCt){['sector','website','responsible'].forEach(k=>{const x=v(sh,r,k);if(x&&!c[k])c[k]=x});
+    v(sh,r,'tags').split(/[,;]/).map(t=>t.trim()).filter(Boolean).forEach(t=>{if(!c.tags.includes(t))c.tags.push(t)});
+    const nt=v(sh,r,'notes');if(nt)c.notes=c.notes?c.notes+'\n'+nt:nt;
+    sh.evc.forEach(([code,i])=>{const x=cell(r[i]);if(!x||/^(no|nee|0|-)$/i.test(x))return;
+     if(!c.ev[code])c.ev[code]=/^(yes|ja|x|1|true)$/i.test(x)?{pkg:''}:{pkg:x}})}
+   const e=v(sh,r,'email');if(e&&/@/.test(e)&&!c.contacts.some(x=>x.email.toLowerCase()===e.toLowerCase()))c.contacts.push({name:v(sh,r,'contact'),role:v(sh,r,'role'),email:e,phone:v(sh,r,'phone')})}}
+ return{format:'pd-import-1',source:'excel',date:today(),companies:order.map(k=>by[k])}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#impFile'))pickImport()});
 /* mail route: paste the JSON Copilot wrote (code fences and text around it are ignored) */
 function impFromText(t){t=String(t||'');const a=t.indexOf('{'),b=t.lastIndexOf('}'),a2=t.indexOf('[');let d;
