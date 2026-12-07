@@ -9,7 +9,7 @@ Alles komt samen in één Google Sheet.
 | `index.html` | Studentenquiz (deze link deel je met studenten, bv. via QR-code aan de ingang) |
 | `bedrijven.html` | Bedrijfsformulier (deze link mail je naar de deelnemende bedrijven) |
 | `quiz_template.html` | Bron van beide pagina's; pas hier `CONFIG`, vragen en teksten aan |
-| `bouw_quiz.py` | Bouwt `index.html` en `bedrijven.html` (+ standposities uit `../careerday/data/stands_2526.json`) |
+| `bouw_quiz.py` | Bouwt `index.html` en `bedrijven.html` (+ standposities en zones uit `../careerday/data/stands.json` en `indeling.json`, dezelfde bron als de AutoCAD-plannen en de partnersite) |
 | `apps-script/Code.gs` | Google Sheet-koppeling: bewaart bedrijfsprofielen, levert ze aan de quiz, logt anonieme resultaten |
 
 ## De vragen (zelfde voor student en bedrijf)

@@ -120,6 +120,12 @@ svg.plan { display: block; width: 100%; height: auto; }
 .tl { font-size: 1.9px; font-weight: 800; fill: var(--ink); }
 .door { fill: var(--green); }
 .doorlbl { font-size: 1.6px; font-weight: 800; fill: var(--green); }
+.doorlbl.end { text-anchor: end; }
+.fast { fill: #F6F7F3; stroke: #C9CEC6; stroke-width: .08; stroke-dasharray: .5 .4; }
+.zone { fill: var(--soft); stroke: #C9CEC6; stroke-width: .1; }
+.zl { font-size: .95px; font-weight: 800; fill: var(--muted); text-anchor: middle; dominant-baseline: central; letter-spacing: .02em; }
+.doorg { fill: var(--paper); }
+.tl.end { text-anchor: end; }
 .route { margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; display: grid; border-top: 2px solid var(--ink); }
 .route li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--soft); align-items: center; }
 .route b { display: grid; place-items: center; width: 24px; height: 24px; background: var(--marker); border: 2px solid var(--ink); font-size: 12.5px; }
@@ -333,7 +339,8 @@ const CONFIG = {
   LOG_STUDENTEN: true,          // anoniem bijhouden welke bedrijven studenten als match kregen (tabblad Studenten)
   TOP: 5
 };
-const STANDEN = /*__STANDEN__*/[];   // [nr, x, y, w, h, tent] – ingevuld door bouw_quiz.py
+const STANDEN = /*__STANDEN__*/[];   // [nr, x, y, w, h] – uit careerday/data/stands.json, ingevuld door bouw_quiz.py
+const INDELING = /*__INDELING__*/{};  // zones, doorgangen, uitgangen – uit careerday/data/indeling.json
 const STANDAARD_MODUS = /*__MODUS__*/"student";
 
 /* =====================================================================
@@ -567,17 +574,37 @@ async function resultaat() {
 
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; };
+// zones die studenten als herkenningspunt zien (code → label op het plan)
+const HERKENNING = { BAR: "BAR", CVC: "CV-CHECK", CVS: "CV-SCREENING", PB: "FOTO", VEST1: "VESTIAIRE", EHBO: "EHBO", KC1: "KOFFIE", KC2: "KOFFIE" };
 function tekenPlan(top) {
   const svg = $("#plan"); svg.replaceChildren();
-  // tent 1 (y 22–42) bovenaan, tent 2 (y 0–20) onderaan; ingang links
+  // tent 1 (data y 22–42) bovenaan, tent 2 (data y 0–20) onderaan; ingang links (west)
   const Y = (y, h) => 42 - y - h;
+  const R = ([x0, y0, x1, y1]) => ({ x: x0, y: Y(y0, y1 - y0), width: x1 - x0, height: y1 - y0 });
   svg.append(sv("rect", { class: "gang", x: 0, y: 20, width: 90, height: 2 }));
   svg.append(sv("rect", { class: "tent", x: 0, y: 0, width: 90, height: 20, rx: .4 }));
   svg.append(sv("rect", { class: "tent", x: 0, y: 22, width: 90, height: 20, rx: .4 }));
-  svg.append(sv("text", { class: "tl", x: 1.5, y: 18.6 }, "TENT 1"));
-  svg.append(sv("text", { class: "tl", x: 1.5, y: 40.6 }, "TENT 2"));
-  svg.append(sv("rect", { class: "door", x: -.6, y: .6, width: .6, height: 3.4 }));
-  svg.append(sv("text", { class: "doorlbl", x: -.9, y: -.8 }, "INGANG"));
+  (INDELING.doorgangen || []).forEach(([x0, x1]) => svg.append(sv("rect", { class: "doorg", x: x0, y: 19.85, width: x1 - x0, height: 2.3 })));
+  svg.append(sv("text", { class: "tl", x: 0, y: -.8 }, "TENT 1"));
+  svg.append(sv("text", { class: "tl", x: 0, y: 44.4 }, "TENT 2"));
+  (INDELING.zones || []).forEach(z => {
+    if (z.code.startsWith("FL")) svg.append(sv("rect", { class: "fast", ...R(z.r) }));
+    else if (HERKENNING[z.code]) {
+      svg.append(sv("rect", { class: "zone", ...R(z.r) }));
+      const [x0, y0, x1, y1] = z.r;
+      svg.append(sv("text", { class: "zl", x: (x0 + x1) / 2, y: Y(y0, y1 - y0) + (y1 - y0) / 2 }, HERKENNING[z.code]));
+    }
+  });
+  // ingang en uitgangen op de westwand (links) en zuidwand (onder) – nooduitgangen zonder naam blijven weg
+  (INDELING.uitgangen || []).filter(u => u.naam).forEach(u => {
+    const b = u.breedte;
+    if (u.wand === "W") {
+      svg.append(sv("rect", { class: "door", x: -.6, y: 42 - u.midden - b / 2, width: .6, height: b }));
+      svg.append(sv("text", { class: "doorlbl end", x: -.9, y: 42 - u.midden + .55 }, u.naam === "INGANG" ? "IN" : "UIT"));
+    } else if (u.wand === "S") {
+      svg.append(sv("rect", { class: "door", x: u.midden - b / 2, y: 42, width: b, height: .6 }));
+    }
+  });
   const nrs = new Map(top.filter(m => m.b.stand).map((m, i) => [Number(m.b.stand), top.indexOf(m) + 1]));
   STANDEN.forEach(([nr, x, y, w, h]) => svg.append(sv("rect", { class: "st" + (nrs.has(nr) ? " hit" : ""), x, y: Y(y, h), width: w, height: h })));
   STANDEN.forEach(([nr, x, y, w, h]) => {
