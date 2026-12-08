@@ -944,11 +944,11 @@ function vPartners(){
  const rowRc=p=>`<div class='row rc ${pk(p)}' role='button' tabindex='0' data-p='${p.id}'>${logo(p)}<span class='pn'><b>${esc(p.name)}</b>${tagChips(p)}${largeBadge(p.id)}<div class='mut' style='font-size:12px'>${esc(p.sector)||'–'}</div></span><span class='mut'>${lastTxt(p.id)}</span><span style='text-align:right;white-space:nowrap'>${tools(p)}</span></div>`;
  const cardP=p=>`<div class='pcard ${pk(p)}' role='button' tabindex='0' data-p='${p.id}'><div class='pch'>${logo(p,'md')}<div style='min-width:0;flex:1'><b>${esc(p.name)}</b>${tagChips(p)}${largeBadge(p.id)}<div class='mut' style='font-size:12px'>${esc(p.sector)||'–'}</div></div><button class='x' data-ql='${p.id}' title='Quick log (email, call, note…)'>＋</button></div><div class='pcm'><span>${esc(p.r)||`<span class='mut'>no responsible</span>`}</span><span class='mut'>${lastTxt(p.id)}</span></div><div>${taskDot(p.id)}${statusChip(p.id)}${fuChip2(p.id)}</div></div>`;
  const grp={};list.forEach(p=>(grp[p.r||'']=grp[p.r||'']||[]).push(p));const gk=Object.keys(grp).sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
- const body=!list.length?`<div class='card'><div class='empty'>${all.length?'No partners match these filters.':'No partners yet. Click New partner to add the first one.'}</div></div>`
+ const body=!list.length?`<div class='card'><div class='empty'>${all.length?'No partners match these filters.':'No partners yet. Click New partner to add the first one, or Import Excel to load a list.'}</div></div>`
   :lay==='cards'?`<div class='pgrid'>${list.map(cardP).join('')}</div>`
   :lay==='person'?gk.map(k=>`<div class='card' style='margin-bottom:12px;overflow:hidden'><div class='row h' style='grid-template-columns:1fr auto;cursor:default'><span>${k?esc(k)+(k===me()?' (you)':''):'No responsible'}</span><span>${grp[k].length}</span></div>${grp[k].map(rowRc).join('')}</div>`).join('')
   :`<div class='card'><div class='row h lh'><span></span><span>Company</span><span>Sector</span><span>Responsible ${S.Y}</span><span>Last contact</span><span></span></div>${list.map(rowFull).join('')}</div>`;
- return `<div class='top'><h2>Partners</h2>${yearTabs()}<button class='btn g' id='mineTog'>${S.f.mine?'✓ ':''}My companies</button><button class='btn g' id='selTog'>${S.selMode?'Cancel select':'Select'}</button><button class='btn g' id='archTog'>${S.f.arch?'Back to active':'Archived'}</button><button class='btn' id='addP'>+ New partner</button></div>
+ return `<div class='top'><h2>Partners</h2>${yearTabs()}<button class='btn g' id='mineTog'>${S.f.mine?'✓ ':''}My companies</button><button class='btn g' id='selTog'>${S.selMode?'Cancel select':'Select'}</button><button class='btn g' id='archTog'>${S.f.arch?'Back to active':'Archived'}</button><button class='btn g' id='impFile' title='Import companies from Excel (.xlsx) or a prepared .json file. Adds what is missing, never overwrites.'>Import Excel</button><button class='btn g' id='xlTpl' title='Download an empty Excel file with the right columns to fill in'>Excel template</button><button class='btn' id='addP'>+ New partner</button></div>
  ${fuBanner()}
  <div class='filters ${S.fopen?'open':''}'><span class='sbox'><input id='fq' placeholder='Search name, person, email, notes…' value='${esc(f.q)}'><button type='button' class='sx' aria-label='Clear search' title='Clear search'>×</button></span><button class='btn g mfbtn' id='fTog'>${S.fopen?'Hide filters':'Filters'}${(()=>{const n=[f.resp,f.sector,f.tag,f.ev].filter(Boolean).length;return n?` <span class='nbadge' style='background:var(--acc);color:var(--onacc);display:inline-grid'>${n}</span>`:''})()}</button>
  <select id='fr'><option value=''>All responsible</option>${opt('r',f.resp)}</select>
@@ -1649,8 +1649,9 @@ function impPlan(doc){
   else if(R&&(pt.resp??p.responsible)!==R){extra.push('Import says responsible: '+R);conf.push(c.name)}
   if(c.sector&&!p.sector)p.sector=c.sector;if(c.website&&!p.website)p.website=c.website;
   const tg=new Set(p.tags||[]),nt=tg.size;(c.tags||[]).forEach(t=>tg.add(t));if(tg.size>nt)p.tags=[...tg];
-  const have=new Set(contactsOf(p).map(x=>(x.email||'').toLowerCase()).filter(Boolean)),cl=contactsOf(p).slice(),nc=cl.length;
-  (c.contacts||[]).forEach(x=>{const e=(x.email||'').toLowerCase();if(e&&!have.has(e)){have.add(e);cl.push({name:x.name||'',role:x.role||'',email:x.email,phone:x.phone||''})}});if(cl.length>nc)p.contacts=cl;
+  const have=new Set(contactsOf(p).map(x=>(x.email||'').toLowerCase()).filter(Boolean)),hn=new Set(contactsOf(p).map(x=>impNorm(x.name)).filter(Boolean)),cl=contactsOf(p).slice(),nc=cl.length;
+  // a contact is new when its email is unknown; contacts without email are matched on their name
+  (c.contacts||[]).forEach(x=>{const e=(x.email||'').toLowerCase(),n=impNorm(x.name);if(e?have.has(e):(!n||hn.has(n)))return;if(e)have.add(e);if(n)hn.add(n);cl.push({name:x.name||'',role:x.role||'',email:x.email||'',phone:x.phone||''})});if(cl.length>nc)p.contacts=cl;
   // participation for the current year
   Object.entries(c.ev||{}).forEach(([code,d])=>{const e=evByCode[code],x=pt.ev[code];
    if(x){const pk=e&&d.pkg?(e.packages||[]).find(k=>(k.name||'').toLowerCase()===d.pkg.toLowerCase()):null;
@@ -1712,6 +1713,21 @@ function pickImport(){const i=document.createElement('input');i.type='file';i.ac
    const doc=xlImport(XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true}));if(!doc.companies.length){toast('No companies found. The file needs a column "Company" (or "Bedrijf").');return}
    await pdImport(doc)}
   else await pdImport(JSON.parse(await f.text()))}catch(e){toast('Could not read this file: '+(e.message||e))}};i.click()}
+async function xlTemplate(){
+ if(typeof XLSX==='undefined'){toast('Excel library could not be loaded');return}
+ const dl=FB.downloads;if(!dl){toast('Downloads are not available in this view');return}
+ const E=ev(),head=['Company','Sector','Website','Tags','Responsible','Contact','Role','Email','Phone',...E.map(e=>e.code),'Notes'];
+ const ex={Company:'Example NV',Sector:'Consultancy',Website:'example.be',Tags:'tag1, tag2',Responsible:(S.years[S.Y]?.team||[])[0]||'',Contact:'Jan Peeters',Role:'HR manager',Email:'jan@example.be',Phone:'0470 12 34 56',Notes:'Delete this example row'};
+ E.forEach(e=>{ex[e.code]=e===E[0]?((e.packages||[])[0]?.name||'x'):''});
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet([ex],{header:head});ws['!cols']=head.map(h=>({wch:Math.max(10,h.length+2)}));
+ XLSX.utils.book_append_sheet(wb,ws,'Partners');
+ const help=[['How to fill in this file'],[''],['One row per company. Only Company is required.'],['A second contact for the same company: add a new row with the same company name and the other contact.'],
+  ['Event columns ('+E.map(e=>e.code).join(', ')+'): write the package (for example '+E.filter(e=>(e.packages||[]).length).map(e=>e.code+': '+e.packages.map(k=>k.name).join('/')).join('; ')+'), or x if the event has no packages. Leave empty if the company does not take part.'],
+  ['Import via Partners > Import Excel. The import only adds what is missing and never overwrites existing data.']];
+ const hs=XLSX.utils.aoa_to_sheet(help);hs['!cols']=[{wch:110}];XLSX.utils.book_append_sheet(wb,hs,'Help');
+ const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+ try{await dl.save({filename:'partner-directory-template-'+S.Y+'.xlsx',data:new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})})}catch(e){if(!e||e.code!=='declined')toast('Download failed: '+((e&&(e.message||e.code))||'unknown error'))}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#xlTpl'))xlTemplate()});
 /* Excel import: turns a workbook into a pd-import-1 file, so it goes through the same safe merge as the .json import
    (adds what is missing, never overwrites). Reads the sheets the Excel export writes (Partners, Events, Contacts) and
    also simple team lists: one row per company, Dutch or English column names, optional columns named after event codes. */
@@ -1747,7 +1763,9 @@ function xlImport(wb){
     const nt=v(sh,r,'notes');if(nt)c.notes=c.notes?c.notes+'\n'+nt:nt;
     sh.evc.forEach(([code,i])=>{const x=cell(r[i]);if(!x||/^(no|nee|0|-)$/i.test(x))return;
      if(!c.ev[code])c.ev[code]=/^(yes|ja|x|1|true)$/i.test(x)?{pkg:''}:{pkg:x}})}
-   const e=v(sh,r,'email');if(e&&/@/.test(e)&&!c.contacts.some(x=>x.email.toLowerCase()===e.toLowerCase()))c.contacts.push({name:v(sh,r,'contact'),role:v(sh,r,'role'),email:e,phone:v(sh,r,'phone')})}}
+   let e=v(sh,r,'email');if(!/@/.test(e))e='';const cn=v(sh,r,'contact');let ph=v(sh,r,'phone').replace(/^'/,'');
+   if(/^[1-9]\d{7,8}$/.test(ph))ph='0'+ph; // Excel drops the leading 0 of Belgian numbers stored as a number
+   if((e||cn)&&!c.contacts.some(x=>e?x.email.toLowerCase()===e.toLowerCase():!x.email&&impNorm(x.name)===impNorm(cn)))c.contacts.push({name:cn,role:v(sh,r,'role'),email:e,phone:ph})}}
  return{format:'pd-import-1',source:'excel',date:today(),companies:order.map(k=>by[k])}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#impFile'))pickImport()});
 /* mail route: paste the JSON Copilot wrote (code fences and text around it are ignored) */
